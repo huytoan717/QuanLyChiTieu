@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="activity_add_transaction_btn_back_contentdescription" formatted="false">Back</string>
+    <string name="activity_add_transaction_2_text" formatted="false">Add transaction</string>
+    <string name="activity_add_transaction_btn_type_expense_text" formatted="false">Expense</string>
+    <string name="activity_add_transaction_btn_type_income_text" formatted="false">Income</string>
+    <string name="activity_add_transaction_btn_type_transfer_text" formatted="false">Transfer</string>
+    <string name="activity_add_transaction_txt_amount_label_text" formatted="false">Expense amount (VND)</string>
+    <string name="activity_add_transaction_btn_quick20k_contentdescription" formatted="false">Add 20,000 VND</string>
+    <string name="activity_add_transaction_btn_quick20k_text" formatted="false">+20.000 VND</string>
+    <string name="activity_add_transaction_btn_quick50k_contentdescription" formatted="false">Add 50,000 VND</string>
+    <string name="activity_add_transaction_btn_quick50k_text" formatted="false">+50.000 VND</string>
+    <string name="activity_add_transaction_btn_quick100k_contentdescription" formatted="false">Add 100,000 VND</string>
+    <string name="activity_add_transaction_btn_quick100k_text" formatted="false">+100.000 VND</string>
+    <string name="activity_add_transaction_btn_quick200k_contentdescription" formatted="false">Add 200,000 VND</string>
+    <string name="activity_add_transaction_btn_quick200k_text" formatted="false">+200.000 VND</string>
+    <string name="activity_add_transaction_btn_quick500k_contentdescription" formatted="false">Add 500,000 VND</string>
+    <string name="activity_add_transaction_btn_quick500k_text" formatted="false">+500.000 VND</string>
+    <string name="activity_add_transaction_18_text" formatted="false">Note (optional)</string>
+    <string name="activity_add_transaction_edt_note_hint" formatted="false">Example: Morning coffee</string>
+    <string name="activity_add_transaction_22_text" formatted="false">Category</string>
+    <string name="activity_add_transaction_cat_food_contentdescription" formatted="false">Food &amp; drink</string>
+    <string name="activity_add_transaction_cat_shopping_contentdescription" formatted="false">Shopping</string>
+    <string name="activity_add_transaction_cat_transport_contentdescription" formatted="false">Transport</string>
+    <string name="activity_add_transaction_cat_bills_contentdescription" formatted="false">Bills</string>
+    <string name="activity_add_transaction_cat_entertainment_contentdescription" formatted="false">Entertainment</string>
+    <string name="activity_add_transaction_cat_health_contentdescription" formatted="false">Health</string>
+    <string name="activity_add_transaction_cat_education_contentdescription" formatted="false">Education</string>
+    <string name="activity_add_transaction_cat_other_contentdescription" formatted="false">Other</string>
+    <string name="activity_add_transaction_txt_wallet_label_text" formatted="false">Transaction wallet</string>
+    <string name="activity_add_transaction_txt_wallet_name_text" formatted="false">Select wallet</string>
+    <string name="activity_add_transaction_41_text" formatted="false">Destination wallet</string>
+    <string name="activity_add_transaction_txt_destination_wallet_name_text" formatted="false">Select destination wallet</string>
+    <string name="activity_add_transaction_43_text" formatted="false">Transaction date and time</string>
+    <string name="activity_add_transaction_txt_transaction_time_text" formatted="false">Select date and time</string>
+    <string name="activity_add_transaction_switch_exclude_budget_text" formatted="false">Exclude from budget</string>
+    <string name="activity_add_transaction_txt_exclude_budget_hint_text" formatted="false">This transaction will be excluded from the budget.</string>
+    <string name="activity_add_transaction_txt_save_label_text" formatted="false">Save transaction</string>
+    <string name="layout_account_features_1_text" formatted="false">Tools</string>
+    <string name="layout_account_features_2_contentdescription" formatted="false">Export data</string>
+    <string name="layout_account_features_3_text" formatted="false">Export transactions</string>
+    <string name="layout_account_features_4_text" formatted="false">Export to Excel, CSV, or PDF</string>
+    <string name="layout_account_features_5_text" formatted="false">Open</string>
+    <string name="layout_account_features_6_contentdescription" formatted="false">Cloud sync</string>
+    <string name="layout_account_features_7_text" formatted="false">Data sync</string>
+    <string name="layout_account_features_8_text" formatted="false">View automatic sync status</string>
+    <string name="layout_account_header_2_text" formatted="false">Personal profile</string>
+    <string name="layout_account_settings_1_text" formatted="false">Settings &amp; security</string>
+    <string name="layout_account_settings_2_contentdescription" formatted="false">Biometrics</string>
+    <string name="layout_account_settings_3_text" formatted="false">App lock</string>
+    <string name="layout_account_settings_4_text" formatted="false">Fingerprint, face, or device credentials</string>
+    <string name="layout_account_settings_switch_biometric_contentdescription" formatted="false">Turn app lock on or off</string>
+    <string name="layout_account_settings_6_contentdescription" formatted="false">Theme</string>
+    <string name="layout_account_settings_7_text" formatted="false">Theme</string>
+    <string name="layout_account_settings_8_text" formatted="false">Light, dark, or system default</string>
+    <string name="layout_account_settings_9_text" formatted="false">Choose</string>
+    <string name="layout_account_settings_10_contentdescription" formatted="false">Currency</string>
+    <string name="layout_account_settings_11_text" formatted="false">Currency and formatting</string>
+    <string name="layout_account_settings_12_text" formatted="false">Your data stays in VND</string>
+    <string name="layout_account_settings_13_text" formatted="false">Choose</string>
+    <string name="layout_account_settings_14_contentdescription" formatted="false">Language</string>
+    <string name="layout_account_settings_15_text" formatted="false">Display language</string>
+    <string name="layout_account_settings_16_text" formatted="false">Tiếng Việt / English</string>
+    <string name="layout_account_settings_17_text" formatted="false">Choose</string>
+    <string name="layout_account_settings_18_contentdescription" formatted="false">Support</string>
+    <string name="layout_account_settings_19_text" formatted="false">Help center</string>
+    <string name="layout_account_settings_20_text" formatted="false">Transactions, wallets, budgets, and sync</string>
+    <string name="layout_account_settings_24_text" formatted="false">Expense Tracker\nData is stored by account</string>
+    <string name="layout_balance_card_2_text" formatted="false">CURRENT BALANCE</string>
+    <string name="layout_balance_card_6_text" formatted="false">Expenses this month</string>
+    <string name="layout_balance_card_8_text" formatted="false">Remaining budget</string>
+    <string name="layout_bottom_navigation_txt_tab_home_text" formatted="false">Home</string>
+    <string name="layout_bottom_navigation_txt_tab_report_text" formatted="false">Reports</string>
+    <string name="layout_bottom_navigation_txt_tab_budget_text" formatted="false">Budget</string>
+    <string name="layout_bottom_navigation_txt_tab_account_text" formatted="false">Account</string>
+    <string name="layout_category_section_1_text" formatted="false">Spending categories</string>
+    <string name="layout_category_section_2_text" formatted="false">View all</string>
+    <string name="layout_header_section_2_text" formatted="false">Hello</string>
+    <string name="layout_recent_transactions_saved_transaction_status_text" formatted="false">Loading transactions…</string>
+    <string name="layout_recent_transactions_btn_retry_transactions_text" formatted="false">Retry</string>
+</resources>

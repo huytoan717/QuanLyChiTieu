@@ -1,0 +1,18 @@
+<resources>
+    <string name="auth_email_required">Enter your email address.</string>
+    <string name="auth_email_invalid">Enter a valid email address.</string>
+    <string name="auth_password_required">Enter your password.</string>
+    <string name="auth_name_required">Enter your name.</string>
+    <string name="auth_name_too_long">Enter a name of 60 characters or fewer.</string>
+    <string name="auth_password_too_short">Enter a password with at least 6 characters.</string>
+    <string name="auth_password_mismatch">The passwords do not match.</string>
+    <string name="auth_registration_keep_email">Your account was created. Use the same email to try saving your name again.</string>
+    <string name="auth_registration_profile_failed">Your account was created, but your name could not be saved. Tap Sign up to try again.</string>
+    <string name="auth_network_unavailable">No network connection. Try again.</string>
+    <string name="auth_too_many_requests">Too many attempts. Try again later.</string>
+    <string name="auth_email_in_use">This email is already registered. Log in to continue.</string>
+    <string name="auth_weak_password">Choose a stronger password to meet the security requirements.</string>
+    <string name="auth_account_disabled">This account is disabled.</string>
+    <string name="auth_invalid_credentials">The email or password is incorrect.</string>
+    <string name="auth_email_login_disabled">Email login is disabled. Check the Firebase configuration.</string>
+</resources>

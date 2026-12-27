@@ -1,0 +1,25 @@
+<resources>
+    <string name="ui_transactions_loading">Loading transactions…</string>
+    <string name="ui_transactions_load_error">Unable to load saved transactions. Try again.</string>
+    <string name="ui_transactions_empty">No transactions yet. Tap + below to add one.</string>
+    <string name="ui_transaction_date_time_pattern" formatted="false">HH:mm · dd/MM/yyyy</string>
+    <string name="ui_transaction_type_expense">Expense</string>
+    <string name="ui_transaction_type_income">Income</string>
+    <string name="ui_transaction_type_transfer">Transfer</string>
+    <string name="ui_transaction_title_category">%1$s · %2$s</string>
+    <string name="ui_transaction_amount_expense">−%1$s VND</string>
+    <string name="ui_transaction_amount_income">+%1$s VND</string>
+    <string name="ui_transaction_amount_transfer">%1$s VND</string>
+    <string name="ui_transaction_wallet_transfer">%1$s → %2$s</string>
+    <string name="ui_transaction_details">%1$s\n%2$s</string>
+    <string name="ui_transaction_details_excluded">%1$s\n%2$s\nExcluded from budget</string>
+
+    <string name="ui_add_wallet">Add wallet</string>
+    <string name="ui_cloud_sync">Cloud sync</string>
+    <string name="ui_logout">Log out</string>
+    <string name="ui_feature_coming_soon">%1$s. Coming soon</string>
+    <string name="ui_feature_unavailable">Unavailable</string>
+
+    <string name="ui_bar_chart_description">Sample income and expenses over four weeks. Each group shows income in green on the left and expenses in purple on the right.</string>
+    <string name="ui_donut_chart_description">Sample spending total of 8.450.000 VND. Shopping and food 35 percent, transport 25 percent, rent and bills 25 percent, and entertainment and gaming 15 percent.</string>
+</resources>

@@ -1,0 +1,18 @@
+<resources>
+    <string name="auth_email_required">Vui lòng nhập email.</string>
+    <string name="auth_email_invalid">Địa chỉ email không hợp lệ.</string>
+    <string name="auth_password_required">Vui lòng nhập mật khẩu.</string>
+    <string name="auth_name_required">Vui lòng nhập họ tên.</string>
+    <string name="auth_name_too_long">Họ tên không được quá 60 ký tự.</string>
+    <string name="auth_password_too_short">Mật khẩu cần ít nhất 6 ký tự.</string>
+    <string name="auth_password_mismatch">Mật khẩu nhập lại chưa khớp.</string>
+    <string name="auth_registration_keep_email">Tài khoản đã được tạo. Hãy giữ nguyên email để thử lưu họ tên lại.</string>
+    <string name="auth_registration_profile_failed">Tài khoản đã được tạo nhưng chưa lưu được họ tên. Nhấn Đăng ký để thử lại.</string>
+    <string name="auth_network_unavailable">Không có kết nối mạng. Vui lòng thử lại.</string>
+    <string name="auth_too_many_requests">Bạn đã thử quá nhiều lần. Vui lòng thử lại sau.</string>
+    <string name="auth_email_in_use">Email này đã được đăng ký. Hãy đăng nhập.</string>
+    <string name="auth_weak_password">Mật khẩu chưa đáp ứng yêu cầu bảo mật. Hãy dùng mật khẩu mạnh hơn.</string>
+    <string name="auth_account_disabled">Tài khoản đã bị vô hiệu hóa.</string>
+    <string name="auth_invalid_credentials">Email hoặc mật khẩu không đúng.</string>
+    <string name="auth_email_login_disabled">Đăng nhập bằng email chưa được bật. Vui lòng kiểm tra cấu hình Firebase.</string>
+</resources>

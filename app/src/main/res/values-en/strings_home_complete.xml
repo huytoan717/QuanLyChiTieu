@@ -1,0 +1,10 @@
+<resources>
+    <string name="home_recent_heading">Recent transactions</string>
+    <string name="home_recent_subtitle">Your 3 latest transactions</string>
+    <string name="home_view_all">View all</string>
+    <string name="home_transport">Transport</string>
+    <string name="home_food">Food &amp; Coffee</string>
+    <string name="home_housing">Housing &amp; Bills</string>
+    <string name="home_shopping">Shopping &amp; Leisure</string>
+    <string name="home_zero_percent" formatted="false">0%</string>
+</resources>

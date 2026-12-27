@@ -4,7 +4,7 @@
     <string name="wallet_manage_title">Quản lý ví</string>
     <string name="wallet_total_label">Tổng số dư các ví</string>
     <string name="wallet_balance_formula">Số dư mỗi ví = số dư ban đầu + thu − chi + chuyển vào − chuyển ra.</string>
-    <string name="wallet_storage_note">Thông tin ví được lưu trên thiết bị.</string>
+    <string name="wallet_storage_note">Ví tự đồng bộ theo tài khoản khi có mạng.</string>
     <string name="wallet_edit_title">Chỉnh sửa ví</string>
     <string name="wallet_edit_action">Sửa</string>
     <string name="wallet_edit_description">Chỉnh sửa ví %1$s</string>

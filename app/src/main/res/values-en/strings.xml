@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Expense Tracker</string>
+    <string name="desc_avatar">Profile photo</string>
+</resources>

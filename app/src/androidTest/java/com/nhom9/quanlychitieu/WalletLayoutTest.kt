@@ -39,7 +39,8 @@ class WalletLayoutTest {
                     .perform(scrollTo()).check(matches(allOf(isCompletelyDisplayed(), isEnabled())))
                 onView(allOf(withId(R.id.txtWalletName), withText(name)))
                     .check(matches(isCompletelyDisplayed()))
-                onView(allOf(withId(R.id.txtWalletBalance), withText("2.000.000 VNĐ")))
+                val balance = fixture.context.getString(R.string.ui_transaction_amount_transfer, "2.000.000")
+                onView(allOf(withId(R.id.txtWalletBalance), withText(balance)))
                     .check(matches(isCompletelyDisplayed()))
                 screenshot(fixture, "wallet-list")
             }

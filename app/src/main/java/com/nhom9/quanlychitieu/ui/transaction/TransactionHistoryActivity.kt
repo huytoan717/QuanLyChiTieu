@@ -8,10 +8,12 @@ import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import com.nhom9.quanlychitieu.ui.components.SecureActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.nhom9.quanlychitieu.R
+import com.nhom9.quanlychitieu.data.AccountSession
 import com.nhom9.quanlychitieu.ui.components.TransactionSyncBanner
 import com.nhom9.quanlychitieu.data.TransactionRepository
 import com.nhom9.quanlychitieu.model.SavedTransaction
@@ -21,9 +23,8 @@ import com.nhom9.quanlychitieu.model.Wallet
 import com.nhom9.quanlychitieu.model.WalletBalance
 import com.nhom9.quanlychitieu.ui.main.MainActivity
 import java.text.SimpleDateFormat
-import java.util.Locale
 
-class TransactionHistoryActivity : AppCompatActivity() {
+class TransactionHistoryActivity : SecureActivity() {
 
     private var subscription: AutoCloseable? = null
     private var currentFilterType: TransactionType? = null // null: Tất cả
@@ -32,6 +33,7 @@ class TransactionHistoryActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!AccountSession.requireLogin(this)) return
         enableEdgeToEdge()
         setContentView(R.layout.activity_transaction_history)
 
@@ -61,6 +63,9 @@ class TransactionHistoryActivity : AppCompatActivity() {
                 2 -> TransactionType.INCOME
                 3 -> TransactionType.TRANSFER
                 else -> null
+            }
+            listOf(btnAll, btnExpense, btnIncome, btnTransfer).forEachIndexed { position, button ->
+                button.isSelected = position == index
             }
 
             btnAll?.background = if (index == 0) ContextCompat.getDrawable(this, R.drawable.bg_btn_pill) else null
@@ -153,44 +158,49 @@ class TransactionHistoryActivity : AppCompatActivity() {
 
         container.removeAllViews()
 
-        txtCount?.text = "${filteredList.size} giao dịch trong lịch sử"
+        txtCount?.text = resources.getQuantityString(
+            R.plurals.transaction_history_count, filteredList.size, filteredList.size
+        )
 
         if (filteredList.isEmpty()) {
-            txtEmpty?.setText(R.string.ui_transactions_empty)
+            txtEmpty?.setText(R.string.transaction_history_empty)
             txtEmpty?.visibility = View.VISIBLE
             return
         } else {
             txtEmpty?.visibility = View.GONE
         }
 
-        val dateFormat = SimpleDateFormat("HH:mm · dd/MM/yyyy", Locale.forLanguageTag("vi-VN"))
+        val dateFormat = SimpleDateFormat(
+            getString(R.string.ui_transaction_date_time_pattern), resources.configuration.locales[0]
+        )
 
         filteredList.forEach { transaction ->
             val row = layoutInflater.inflate(R.layout.item_saved_transaction, container, false)
             val (typeLabel, amountFormat, color) = when (transaction.type) {
                 TransactionType.EXPENSE -> Triple(
-                    "Chi tiêu",
-                    "−%s VNĐ",
+                    R.string.ui_transaction_type_expense,
+                    R.string.ui_transaction_amount_expense,
                     R.color.red_expense
                 )
                 TransactionType.INCOME -> Triple(
-                    "Thu nhập",
-                    "+%s VNĐ",
+                    R.string.ui_transaction_type_income,
+                    R.string.ui_transaction_amount_income,
                     R.color.green_accent
                 )
                 TransactionType.TRANSFER -> Triple(
-                    "Chuyển khoản",
-                    "%s VNĐ",
+                    R.string.ui_transaction_type_transfer,
+                    R.string.ui_transaction_amount_transfer,
                     R.color.cyan_accent
                 )
             }
 
+            val typeName = getString(typeLabel)
             row.findViewById<TextView>(R.id.savedTransactionTitle).text =
-                if (transaction.type == TransactionType.TRANSFER) typeLabel
-                else "$typeLabel · ${transaction.category}"
+                if (transaction.type == TransactionType.TRANSFER) typeName
+                else getString(R.string.ui_transaction_title_category, typeName, transaction.category)
 
             row.findViewById<TextView>(R.id.savedTransactionAmount).apply {
-                text = String.format(amountFormat, VndAmount.format(transaction.amount))
+                text = getString(amountFormat, VndAmount.format(transaction.amount))
                 setTextColor(ContextCompat.getColor(context, color))
             }
 
@@ -202,8 +212,9 @@ class TransactionHistoryActivity : AppCompatActivity() {
                 getString(R.string.wallet_integration_transfer_wallets, source, destination)
             } else source
 
-            row.findViewById<TextView>(R.id.savedTransactionDetails).text =
-                "$walletInfo\n${dateFormat.format(transaction.occurredAt)}"
+            row.findViewById<TextView>(R.id.savedTransactionDetails).text = getString(
+                R.string.ui_transaction_details, walletInfo, dateFormat.format(transaction.occurredAt)
+            )
 
             val noteView = row.findViewById<TextView>(R.id.savedTransactionNote)
             if (transaction.note.isNotBlank()) {

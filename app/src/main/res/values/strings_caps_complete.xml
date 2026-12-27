@@ -1,0 +1,9 @@
+<resources>
+    <string name="caps_dialog_title">Cấu hình hạn mức chi tiêu</string>
+    <string name="caps_dialog_help">Hiển thị cảnh báo để bạn kiểm tra lại khi khoản chi vượt hạn mức.</string>
+    <string name="caps_single_toggle">Cảnh báo một giao dịch vượt hạn mức</string>
+    <string name="caps_single_amount">Hạn mức cho một khoản chi (VNĐ)</string>
+    <string name="caps_daily_toggle">Cảnh báo tổng chi tiêu trong ngày</string>
+    <string name="caps_daily_amount">Hạn mức chi trong một ngày (VNĐ)</string>
+    <string name="caps_save">Lưu hạn mức</string>
+</resources>

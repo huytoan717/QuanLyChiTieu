@@ -1,0 +1,12 @@
+<resources>
+    <string name="wallet_integration_zero_amount">0 VND</string>
+    <string name="wallet_integration_select">Choose wallet</string>
+    <string name="wallet_integration_unavailable">Wallet is no longer available</string>
+    <string name="wallet_integration_empty">No wallets yet. Open Wallets to create one.</string>
+    <string name="wallet_integration_unloaded">Unable to load wallets. Try again.</string>
+    <string name="wallet_integration_select_source">Choose the transaction wallet.</string>
+    <string name="wallet_integration_select_destination">Choose the destination wallet.</string>
+    <string name="wallet_integration_transfer_needs_two">Transfers require two wallets. Open Wallets to create another.</string>
+    <string name="wallet_integration_transfer_wallets">From %1$s to %2$s</string>
+    <string name="wallet_integration_delete_confirm">%1$s\n%2$s\n%3$s\n%4$s</string>
+</resources>

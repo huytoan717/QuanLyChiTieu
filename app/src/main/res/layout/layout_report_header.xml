@@ -16,33 +16,20 @@
             android:id="@+id/imgReportIcon"
             android:layout_width="32dp"
             android:layout_height="32dp"
-            android:contentDescription="@string/layout_report_header_img_report_icon_contentdescription"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no"
             android:src="@drawable/ic_bar_chart"
             app:tint="@color/text_primary" />
 
-        <LinearLayout
+        <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_weight="1"
-            android:orientation="vertical">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/layout_report_header_2_text"
-                android:textColor="@color/text_secondary"
-                android:textSize="12sp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="@string/layout_report_header_3_text"
-                android:textColor="@color/text_primary"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-        </LinearLayout>
+            android:text="@string/report_title"
+            android:textColor="@color/text_primary"
+            android:textSize="18sp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/btnShare"
@@ -50,28 +37,24 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:background="@drawable/bg_card_inner"
+            android:clickable="true"
+            android:contentDescription="@string/report_share"
+            android:enabled="false"
+            android:focusable="true"
             android:gravity="center"
+            android:minHeight="48dp"
             android:paddingHorizontal="12dp"
             android:paddingVertical="8dp"
-            android:text="@string/share"
+            android:text="@string/report_share_button"
             android:textColor="@color/text_secondary"
             android:textSize="12sp" />
     </LinearLayout>
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="Số liệu thời gian thực • Báo cáo từ giao dịch"
-        android:textColor="@color/text_secondary"
-        android:textSize="12sp"
-        android:visibility="gone" />
 
     <!-- Time Period Filter Tabs (Tuần | Tháng | Năm) -->
     <LinearLayout
         android:id="@+id/linearReportFilters"
         android:layout_width="match_parent"
-        android:layout_height="46dp"
+        android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:background="@drawable/bg_card"
         android:orientation="horizontal"
@@ -81,25 +64,27 @@
         <TextView
             android:id="@+id/btnReportWeek"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
-            android:text="@string/period_week"
+            android:minHeight="48dp"
+            android:text="@string/report_period_week"
             android:textColor="@color/text_secondary"
             android:textSize="13sp" />
 
         <TextView
             android:id="@+id/btnReportMonth"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
             android:background="@drawable/bg_btn_pill"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
-            android:text="@string/period_month"
+            android:minHeight="48dp"
+            android:text="@string/report_period_month"
             android:textColor="@color/text_primary"
             android:textSize="13sp"
             android:textStyle="bold" />
@@ -107,12 +92,13 @@
         <TextView
             android:id="@+id/btnReportYear"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
-            android:text="@string/period_year"
+            android:minHeight="48dp"
+            android:text="@string/report_period_year"
             android:textColor="@color/text_secondary"
             android:textSize="13sp" />
     </LinearLayout>

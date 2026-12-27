@@ -61,7 +61,7 @@ class TransactionSaveViewModel(application: Application) : AndroidViewModel(appl
             }
             val rows = result.getOrThrow().filter { it.id != transaction.id }
             val caps = FinanceRepository.getSpendingCaps(getApplication())
-            val check = FinanceRepository.checkCaps(transaction.amount, rows, caps, transaction.occurredAt)
+            val check = FinanceRepository.checkCaps(transaction.amount, rows, caps, transaction.occurredAt, getApplication())
             if (!check.isAllowed) {
                 warningMessage = check.warningMessage
                 mutableState.value = State.CONFIRMING

@@ -1,0 +1,10 @@
+<resources>
+    <string name="transaction_history_title">Transaction history</string>
+    <string name="transaction_history_subtitle">Detailed history</string>
+    <string name="transaction_history_all">All</string>
+    <string name="transaction_history_empty">No transactions in your history.</string>
+    <plurals name="transaction_history_count">
+        <item quantity="one">%1$d transaction in history</item>
+        <item quantity="other">%1$d transactions in history</item>
+    </plurals>
+</resources>

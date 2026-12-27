@@ -1,0 +1,17 @@
+<resources>
+    <string name="home_no_budget">No budget set</string>
+    <string name="home_chart_description">Daily income and expenses for the current month.</string>
+    <string name="notifications_back">Back</string>
+    <string name="notifications_title">Notifications</string>
+    <string name="notifications_read_error">Unable to load your data. Reopen this screen.</string>
+    <string name="notifications_budget_over">%1$s has reached or exceeded its budget limit (%2$s of %3$s VND).</string>
+    <string name="notifications_budget_near">%1$s has used at least 80%% of its budget (%2$s of %3$s VND).</string>
+    <string name="notifications_daily">Spending today has reached or exceeded your daily limit (%1$s of %2$s VND).</string>
+    <string name="notifications_goal_done">Savings goal completed: %1$s.</string>
+    <string name="notifications_sync_error">Unable to connect to Firebase. Your data is still saved on this device.</string>
+    <plurals name="notifications_pending">
+        <item quantity="one">%1$d transaction waiting to sync.</item>
+        <item quantity="other">%1$d transactions waiting to sync.</item>
+    </plurals>
+    <string name="notifications_empty">No alerts yet. Updates will appear as your spending or savings progress changes.</string>
+</resources>

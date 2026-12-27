@@ -7,22 +7,25 @@ import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import com.nhom9.quanlychitieu.ui.components.SecureActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.isVisible
 import com.nhom9.quanlychitieu.R
+import com.nhom9.quanlychitieu.data.AccountSession
 import com.nhom9.quanlychitieu.data.TransactionRepository
 import com.nhom9.quanlychitieu.data.TransactionSnapshot
 import com.nhom9.quanlychitieu.model.VndAmount
 import com.nhom9.quanlychitieu.model.Wallet
 import com.nhom9.quanlychitieu.ui.components.UiChrome
 
-class WalletActivity : AppCompatActivity() {
+class WalletActivity : SecureActivity() {
     private val repository by lazy { TransactionRepository.get(this) }
     private var observation: AutoCloseable? = null
     private var openingEditor = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!AccountSession.requireLogin(this)) return
         setContentView(R.layout.activity_wallet)
         UiChrome.setup(this, R.id.main_wallet)
         ViewCompat.setAccessibilityHeading(findViewById(R.id.txtWalletTitle), true)
@@ -38,11 +41,13 @@ class WalletActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
+        if (isFinishing || !AccountSession.requireLogin(this)) return
         observation = repository.observe(::render)
     }
 
     override fun onResume() {
         super.onResume()
+        if (isFinishing || !AccountSession.requireLogin(this)) return
         openingEditor = false
     }
 

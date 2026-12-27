@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planning_screen_title">Ngân sách và mục tiêu</string>
+    <string name="planning_budget_section">Ngân sách theo danh mục</string>
+    <string name="planning_savings_section">Mục tiêu tiết kiệm</string>
+    <string name="planning_add_budget">Thêm ngân sách</string>
+    <string name="planning_add_goal">Tạo mục tiêu</string>
+    <string name="planning_empty_budgets">Chưa có ngân sách nào.</string>
+    <string name="planning_empty_goals">Chưa có mục tiêu tiết kiệm.</string>
+    <string name="planning_allocation_help">Số tiền tích lũy chỉ được ghi nhận trong mục tiêu. Nạp hoặc rút tiền ở đây không tạo giao dịch hay thay đổi số dư ví.</string>
+    <string name="planning_recurrence_help">Khi bạn mở lại ứng dụng, ứng dụng ghi nhận các lần đến hạn kể từ lúc bật nạp định kỳ. Nếu tháng không có ngày đã chọn, ứng dụng dùng ngày cuối tháng.</string>
+    <string name="planning_monthly_total">Tổng ngân sách tháng</string>
+    <string name="planning_remaining">Ngân sách còn lại</string>
+    <string name="planning_month_ends">Đến cuối tháng</string>
+    <string name="planning_vnd">%1$s ₫</string>
+    <string name="planning_percent">%1$d%%</string>
+    <string name="planning_total_spent">Đã chi theo ngân sách %1$s</string>
+    <string name="planning_spending_unavailable">Chưa có dữ liệu giao dịch để tính mức chi.</string>
+    <string name="planning_daily_allowance">%1$s/ngày</string>
+    <string name="planning_budget_amounts">Đã chi %1$s / %2$s</string>
+    <string name="planning_limit_summary">Hạn mức %1$s</string>
+    <string name="planning_budget_over">%1$d%% · Vượt ngân sách</string>
+    <string name="planning_budget_reached">%1$d%% · Đã chạm hạn mức</string>
+    <string name="planning_budget_close">%1$d%% · Gần chạm hạn mức</string>
+    <string name="planning_budget_within">%1$d%% · Trong ngân sách</string>
+    <string name="planning_goal_amounts">Tích lũy %1$s / %2$s</string>
+    <string name="planning_goal_completed">Đã hoàn thành</string>
+    <string name="planning_status_no_date">%1$s · Chưa đặt hạn</string>
+    <string name="planning_status_date">%1$s · Hạn %2$s</string>
+    <string name="planning_contribution_summary">Ghi nhận %1$s mỗi tháng vào ngày %2$d</string>
+    <string name="planning_deposit">Nạp</string>
+    <string name="planning_withdraw">Rút</string>
+    <string name="planning_edit">Sửa</string>
+    <string name="planning_edit_named">Sửa %1$s</string>
+    <string name="planning_deposit_named">Nạp vào %1$s</string>
+    <string name="planning_withdraw_named">Rút từ %1$s</string>
+    <string name="planning_edit_budget">Sửa ngân sách</string>
+    <string name="planning_edit_goal">Sửa mục tiêu</string>
+    <string name="planning_category">Danh mục</string>
+    <string name="planning_monthly_limit">Hạn mức tháng (VNĐ)</string>
+    <string name="planning_goal_name">Tên mục tiêu</string>
+    <string name="planning_target_amount">Số tiền mục tiêu (VNĐ)</string>
+    <string name="planning_choose_date">Chọn ngày mục tiêu</string>
+    <string name="planning_monthly_contribution">Nạp định kỳ hằng tháng</string>
+    <string name="planning_contribution_amount">Số tiền nạp mỗi tháng (VNĐ)</string>
+    <string name="planning_contribution_day">Ngày nạp mỗi tháng (1–31)</string>
+    <string name="planning_amount">Số tiền (VNĐ)</string>
+    <string name="planning_deposit_title">Nạp tiền vào mục tiêu</string>
+    <string name="planning_withdraw_title">Rút tiền từ mục tiêu</string>
+    <string name="planning_current_savings">%1$s đang có %2$s</string>
+    <string name="planning_cancel">Hủy</string>
+    <string name="planning_save">Lưu</string>
+    <string name="planning_delete">Xóa</string>
+    <string name="planning_delete_budget_title">Xóa ngân sách?</string>
+    <string name="planning_delete_budget_message">Xóa ngân sách %1$s khỏi kế hoạch tháng?</string>
+    <string name="planning_delete_goal_title">Xóa mục tiêu?</string>
+    <string name="planning_delete_goal_message">Xóa mục tiêu %1$s và số tiền tích lũy đã ghi nhận?</string>
+    <string name="planning_delete_failed">Không thể xóa. Vui lòng thử lại.</string>
+    <string name="planning_save_failed">Không thể lưu. Vui lòng kiểm tra dữ liệu và thử lại.</string>
+    <string name="planning_load_failed">Không thể đọc dữ liệu ngân sách và mục tiêu.</string>
+    <string name="planning_recurrence_failed">Chưa ghi nhận được khoản nạp định kỳ. Kiểm tra số tiền rồi mở lại màn hình Ngân sách.</string>
+    <string name="planning_all_categories_used">Tất cả danh mục đều đã có ngân sách tháng.</string>
+    <string name="planning_invalid_name">Tên mục tiêu cần có từ 1 đến 120 ký tự.</string>
+    <string name="planning_invalid_day">Nhập một ngày từ 1 đến 31.</string>
+    <string name="planning_invalid_amount">Nhập số tiền nguyên lớn hơn 0.</string>
+    <string name="planning_insufficient_savings">Số tiền rút vượt số đã tích lũy.</string>
+    <string name="planning_caps_title">Hạn mức ngày và giao dịch</string>
+    <string name="planning_caps_configure">Cấu hình</string>
+    <string name="planning_cap_off">Tắt</string>
+    <string name="planning_cap_summary">Mỗi giao dịch %1$s · Mỗi ngày %2$s</string>
+    <plurals name="planning_remaining_days">
+        <item quantity="other">%d ngày</item>
+    </plurals>
+    <string-array name="planning_categories">
+        <item>Ăn uống &amp; Cà phê</item>
+        <item>Di chuyển &amp; Xăng xe</item>
+        <item>Thuê nhà &amp; Hóa đơn</item>
+        <item>Mua sắm &amp; Giải trí</item>
+        <item>Giải trí &amp; Game</item>
+        <item>Sức khỏe &amp; Y tế</item>
+        <item>Giáo dục &amp; Học tập</item>
+        <item>Khác</item>
+    </string-array>
+</resources>

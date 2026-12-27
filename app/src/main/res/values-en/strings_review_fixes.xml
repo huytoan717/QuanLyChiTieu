@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_legacy_read_failed">Could not read older records from Firebase. Check your connection and try importing again.</string>
+    <string name="settings_legacy_invalid_caps">The older spending limits are invalid.</string>
+    <string name="settings_legacy_save_caps_failed">Could not save the older spending limits on this device. Try importing again.</string>
+    <string name="settings_single_cap_warning">This expense of %1$s VND exceeds the transaction limit of %2$s VND.</string>
+    <string name="settings_daily_cap_warning">Spending on the transaction date would reach %1$s VND, above the daily limit of %2$s VND.</string>
+    <string name="settings_currency_menu">Money display and conversion</string>
+    <string name="settings_vnd_format">VND number format</string>
+    <string name="settings_restore_incomplete">Restore could not finish. Check device storage and reopen the app to continue.</string>
+    <string name="settings_contribution_failed">Could not record scheduled contributions. Check your goals in Budget.</string>
+</resources>

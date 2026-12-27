@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="auth_home_greeting">Xin chào, %1$s 👋</string>
+    <string name="auth_logout_confirmation">Bạn muốn đăng xuất khỏi tài khoản này?</string>
+    <string name="auth_logout_cancel">Hủy</string>
+</resources>

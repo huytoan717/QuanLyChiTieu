@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="quick_input_voice_title">Nhập bằng giọng nói</string>
+    <string name="quick_input_voice_prompt">Nói nội dung giao dịch và số tiền</string>
+    <string name="quick_input_voice_review">Kiểm tra nội dung giọng nói</string>
+    <string name="quick_input_voice_unavailable">Thiết bị chưa có ứng dụng nhận dạng giọng nói.</string>
+    <string name="quick_input_voice_cancelled">Đã hủy nhập bằng giọng nói.</string>
+    <string name="quick_input_voice_empty">Không nhận dạng được lời nói. Bạn có thể thử lại.</string>
+    <string name="quick_input_voice_failed">Không thể nhận dạng giọng nói. Bạn có thể thử lại.</string>
+
+    <string name="quick_input_receipt_title">Quét hóa đơn</string>
+    <string name="quick_input_receipt_hint">Chọn ảnh hoặc chụp hóa đơn</string>
+    <string name="quick_input_pick_photo">Chọn ảnh</string>
+    <string name="quick_input_take_photo">Chụp ảnh</string>
+    <string name="quick_input_camera_unavailable">Thiết bị chưa có ứng dụng chụp ảnh.</string>
+    <string name="quick_input_camera_failed">Không thể mở máy ảnh. Bạn có thể chọn ảnh có sẵn.</string>
+    <string name="quick_input_picker_unavailable">Không thể mở trình chọn ảnh.</string>
+    <string name="quick_input_receipt_reading">Đang đọc ảnh hóa đơn…</string>
+    <string name="quick_input_receipt_empty">Không tìm thấy chữ trong ảnh. Hãy thử ảnh rõ hơn.</string>
+    <string name="quick_input_image_unreadable">Không đọc được ảnh đã chọn. Hãy thử ảnh khác.</string>
+    <string name="quick_input_receipt_failed">Không thể nhận dạng hóa đơn. Bạn có thể thử lại.</string>
+    <string name="quick_input_receipt_review">Kiểm tra nội dung hóa đơn</string>
+
+    <string name="quick_input_review_hint">Nhận dạng có thể sai. Hãy kiểm tra và sửa số tiền, ghi chú trước khi dùng.</string>
+    <string name="quick_input_amount_not_found">Chưa tìm thấy số tiền. Bạn có thể nhập số tiền hoặc giữ nguyên giá trị trên biểu mẫu.</string>
+    <string name="quick_input_amount_label">Số tiền (VNĐ)</string>
+    <string name="quick_input_note_label">Ghi chú</string>
+    <string name="quick_input_recognized_label">Nội dung nhận dạng</string>
+    <string name="quick_input_apply">Dùng kết quả</string>
+</resources>

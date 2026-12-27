@@ -8,9 +8,12 @@ import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import com.nhom9.quanlychitieu.ui.components.SecureActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import com.nhom9.quanlychitieu.R
+import com.nhom9.quanlychitieu.data.AccountSession
+import com.nhom9.quanlychitieu.data.AuthRepository
 import com.nhom9.quanlychitieu.model.SavedTransaction
 import com.nhom9.quanlychitieu.model.TransactionType
 import com.nhom9.quanlychitieu.model.VndAmount
@@ -26,12 +29,13 @@ import com.nhom9.quanlychitieu.ui.wallet.WalletActivity
 import java.text.SimpleDateFormat
 import java.util.Locale
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : SecureActivity() {
 
     private val viewModel: HomeViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!AccountSession.requireLogin(this)) return
         setContentView(R.layout.activity_main)
         UiChrome.setup(this, R.id.main)
         ViewCompat.setAccessibilityHeading(findViewById(R.id.savedTransactionsHeading), true)
@@ -44,7 +48,10 @@ class MainActivity : AppCompatActivity() {
         findViewById<View>(R.id.btnRetryTransactions)?.setOnClickListener { viewModel.retry() }
 
         findViewById<View>(R.id.layoutNotification)?.setOnClickListener {
-            android.widget.Toast.makeText(this, "Thông báo: Ngân sách tháng này của bạn đang rất an toàn!", android.widget.Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, com.nhom9.quanlychitieu.ui.account.NotificationsActivity::class.java))
+        }
+        findViewById<View>(R.id.btnAllCategories).setOnClickListener {
+            startActivity(Intent(this, com.nhom9.quanlychitieu.ui.report.ReportActivity::class.java))
         }
 
         findViewById<View>(R.id.btnViewAllHistory)?.setOnClickListener {
@@ -60,38 +67,53 @@ class MainActivity : AppCompatActivity() {
         viewModel.state.observe(this) { state ->
             TransactionSyncBanner.bind(findViewById(R.id.transactionSyncBanner), state.pendingCount,
                 state.syncFailed, state.loadFailed) { viewModel.retry() }
-            findViewById<TextView>(R.id.txtNetBalance)?.text = "${VndAmount.format(state.netBalance)} VNĐ"
-            findViewById<TextView>(R.id.txtMonthlyExpense)?.text = "${VndAmount.format(state.monthlyExpense)} VNĐ"
-            findViewById<TextView>(R.id.txtRemainingLimit)?.text = "${VndAmount.format(state.remainingLimit)} VNĐ"
+            findViewById<TextView>(R.id.txtNetBalance)?.text = money(state.netBalance)
+            findViewById<TextView>(R.id.txtMonthlyExpense)?.text = money(state.monthlyExpense)
+            findViewById<TextView>(R.id.txtRemainingLimit)?.text = if (state.hasBudgets) money(state.remainingLimit) else getString(R.string.home_no_budget)
 
             // Wave Chart
-            findViewById<WaveChartView>(R.id.waveChartView)?.setWaveData(state.totalIncome, state.monthlyExpense)
+            findViewById<WaveChartView>(R.id.waveChartView)?.setDailyData(state.incomeByDay, state.expenseByDay)
 
             // Dynamic 4 Category Cards Updates
-            findViewById<TextView>(R.id.txtCatAmountTransport)?.text = "${VndAmount.format(state.transportSpent)} VNĐ"
-            findViewById<TextView>(R.id.txtCatPercentTransport)?.text = "${state.transportPercent}%"
+            findViewById<TextView>(R.id.txtCatAmountTransport)?.text = money(state.transportSpent)
+            findViewById<TextView>(R.id.txtCatPercentTransport)?.text = getString(R.string.planning_percent, state.transportPercent)
             findViewById<ProgressBar>(R.id.progressCatTransport)?.progress = state.transportPercent
 
-            findViewById<TextView>(R.id.txtCatAmountDigital)?.text = "${VndAmount.format(state.digitalSpent)} VNĐ"
-            findViewById<TextView>(R.id.txtCatPercentDigital)?.text = "${state.digitalPercent}%"
+            findViewById<TextView>(R.id.txtCatAmountDigital)?.text = money(state.digitalSpent)
+            findViewById<TextView>(R.id.txtCatPercentDigital)?.text = getString(R.string.planning_percent, state.digitalPercent)
             findViewById<ProgressBar>(R.id.progressCatDigital)?.progress = state.digitalPercent
 
-            findViewById<TextView>(R.id.txtCatAmountRent)?.text = "${VndAmount.format(state.rentSpent)} VNĐ"
-            findViewById<TextView>(R.id.txtCatPercentRent)?.text = "${state.rentPercent}%"
+            findViewById<TextView>(R.id.txtCatAmountRent)?.text = money(state.rentSpent)
+            findViewById<TextView>(R.id.txtCatPercentRent)?.text = getString(R.string.planning_percent, state.rentPercent)
             findViewById<ProgressBar>(R.id.progressCatRent)?.progress = state.rentPercent
 
-            findViewById<TextView>(R.id.txtCatAmountGame)?.text = "${VndAmount.format(state.gameSpent)} VNĐ"
-            findViewById<TextView>(R.id.txtCatPercentGame)?.text = "${state.gamePercent}%"
+            findViewById<TextView>(R.id.txtCatAmountGame)?.text = money(state.gameSpent)
+            findViewById<TextView>(R.id.txtCatPercentGame)?.text = getString(R.string.planning_percent, state.gamePercent)
             findViewById<ProgressBar>(R.id.progressCatGame)?.progress = state.gamePercent
 
             renderTransactions(state.recentTransactions, state.wallets)
         }
     }
 
+    private fun money(amount: Long): String = getString(R.string.home_vnd_amount, VndAmount.format(amount))
+
     override fun onResume() {
         super.onResume()
+        if (isFinishing || !AccountSession.requireLogin(this)) return
+        renderGreeting()
         BottomNavHelper.setup(this, selectedTabIndex = 0)
         viewModel.loadData()
+    }
+
+    private fun renderGreeting() {
+        val user = AuthRepository.currentUser()
+        val name = user?.displayName?.takeIf { it.isNotBlank() }
+            ?: user?.email?.substringBefore('@')?.takeIf { it.isNotBlank() }
+        findViewById<TextView>(R.id.txtHomeGreeting).text = if (name == null) {
+            getString(R.string.layout_header_section_2_text)
+        } else {
+            getString(R.string.auth_home_greeting, name)
+        }
     }
 
     private fun renderTransactions(transactions: List<SavedTransaction>, wallets: List<Wallet>) {

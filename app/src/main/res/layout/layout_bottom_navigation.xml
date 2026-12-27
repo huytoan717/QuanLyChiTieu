@@ -39,6 +39,8 @@
             android:gravity="center"
             android:importantForAccessibility="no"
             android:text="@string/layout_bottom_navigation_txt_tab_home_text"
+            android:maxLines="1"
+            android:ellipsize="end"
             android:textColor="@color/cyan_accent"
             android:textSize="11sp"
             android:textStyle="bold" />
@@ -72,6 +74,8 @@
             android:gravity="center"
             android:importantForAccessibility="no"
             android:text="@string/layout_bottom_navigation_txt_tab_report_text"
+            android:maxLines="1"
+            android:ellipsize="end"
             android:textColor="@color/text_muted"
             android:textSize="11sp" />
     </LinearLayout>
@@ -123,6 +127,8 @@
             android:gravity="center"
             android:importantForAccessibility="no"
             android:text="@string/layout_bottom_navigation_txt_tab_budget_text"
+            android:maxLines="1"
+            android:ellipsize="end"
             android:textColor="@color/text_muted"
             android:textSize="11sp" />
     </LinearLayout>
@@ -155,6 +161,8 @@
             android:gravity="center"
             android:importantForAccessibility="no"
             android:text="@string/layout_bottom_navigation_txt_tab_account_text"
+            android:maxLines="1"
+            android:ellipsize="end"
             android:textColor="@color/text_muted"
             android:textSize="11sp" />
     </LinearLayout>

@@ -1,0 +1,5 @@
+<resources>
+    <string name="settings_edit_profile">Sửa hồ sơ</string>
+    <string name="settings_change_password">Đổi mật khẩu</string>
+    <string name="settings_personal_account">TÀI KHOẢN CÁ NHÂN</string>
+</resources>

@@ -19,8 +19,14 @@ data class SavingsGoal(
     val targetAmount: Long = 0L,
     val currentAmount: Long = 0L,
     val targetDate: String = "",
-    val iconName: String = "ic_plane"
+    val iconName: String = "ic_plane",
+    val monthlyContribution: MonthlyContribution? = null,
+    val firstContributionMonth: Int? = null,
+    val lastContributionMonth: Int? = null
 ) {
+    val isCompleted: Boolean
+        get() = targetAmount > 0 && currentAmount >= targetAmount
+
     val progressPercentage: Int
         get() = if (targetAmount > 0) ((currentAmount.toDouble() / targetAmount) * 100).toInt().coerceIn(0, 100) else 0
 }

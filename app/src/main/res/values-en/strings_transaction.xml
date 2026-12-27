@@ -1,0 +1,51 @@
+<resources>
+    <string name="transaction_amount_invalid_or_large">The amount is invalid or too large. Check it and try again.</string>
+    <string name="transaction_amount_required">Enter an amount above zero, such as 150.000.</string>
+    <string name="transaction_checking">Checking…</string>
+    <string name="transaction_save_failed">Unable to save the transaction. Your draft is still available. Try again.</string>
+    <string name="transaction_source_wallet">Source wallet</string>
+    <string name="transaction_wallet">Transaction wallet</string>
+    <string name="transaction_choose_destination_wallet">Choose destination wallet</string>
+    <string name="transaction_choose_wallet">Choose transaction wallet</string>
+    <string name="transaction_wallets_must_differ">Choose different wallets for the source and destination.</string>
+    <string name="transaction_date_time_pattern" formatted="false">HH:mm · dd/MM/yyyy</string>
+    <string name="transaction_cancel">Cancel</string>
+    <string name="transaction_confirm">Confirm</string>
+    <string name="transaction_next">Continue</string>
+    <string name="transaction_saving">Saving…</string>
+    <string name="transaction_save">Save transaction</string>
+    <string name="transaction_discard_title">Discard changes?</string>
+    <string name="transaction_discard_message">This transaction is unsaved.</string>
+    <string name="transaction_keep_editing">Keep editing</string>
+    <string name="transaction_discard">Discard changes</string>
+    <string name="transaction_category_suggestion_apply">Suggested: %1$s (%2$d%% · %3$s) — Tap to apply</string>
+    <string name="transaction_category_suggestion_apply_simple">Suggested: %1$s (%2$d%%) — Tap to apply</string>
+    <string name="transaction_category_suggestion_matched">Matches your history: %1$s (%2$d%% · %3$s)</string>
+    <string name="transaction_category_suggestion_matched_simple">Matches your history: %1$s (%2$d%%)</string>
+
+    <string-array name="transaction_amount_labels">
+        <item>EXPENSE AMOUNT (VND)</item>
+        <item>INCOME AMOUNT (VND)</item>
+        <item>TRANSFER AMOUNT (VND)</item>
+    </string-array>
+    <string-array name="transaction_expense_labels">
+        <item>Food &amp; drink</item>
+        <item>Shopping</item>
+        <item>Transport</item>
+        <item>Bills</item>
+        <item>Entertainment</item>
+        <item>Health</item>
+        <item>Education</item>
+        <item>Other</item>
+    </string-array>
+    <string-array name="transaction_income_labels">
+        <item>Salary</item>
+        <item>Bonus</item>
+        <item>Business</item>
+        <item>Investment</item>
+        <item>Gift</item>
+        <item>Refund</item>
+        <item>Allowance</item>
+        <item>Other</item>
+    </string-array>
+</resources>

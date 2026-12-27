@@ -1,0 +1,24 @@
+<resources>
+    <string name="transaction_edit_title">Edit transaction</string>
+    <string name="transaction_update_action">Save changes</string>
+    <string name="transaction_updated_local">Changes saved on this device</string>
+    <string name="transaction_created_local">Transaction saved on this device</string>
+    <string name="transaction_edit_load_failed">Unable to load this transaction. Tap Retry to load it again.</string>
+    <string name="transaction_edit_missing">This transaction was deleted or is no longer on this device.</string>
+    <string name="transaction_edit_failed">Unable to save changes. The transaction may have changed or been deleted. Reopen its details and try again.</string>
+    <string name="transaction_edit_retry">Retry</string>
+    <string name="transaction_legacy_category">Current category: %1$s</string>
+    <string name="transaction_cap_title">Spending limit warning</string>
+    <string name="transaction_cap_confirm">%1$s\n\nSave this expense anyway?</string>
+    <string name="transaction_cap_save">Save anyway</string>
+    <string name="transaction_cap_cancel">Keep editing</string>
+    <string name="transaction_open_details">View transaction details</string>
+    <plurals name="transaction_sync_pending_count">
+        <item quantity="one">Saved on this device. %1$d change is waiting to sync.</item>
+        <item quantity="other">Saved on this device. %1$d changes are waiting to sync.</item>
+    </plurals>
+    <plurals name="transaction_sync_failed_count">
+        <item quantity="one">Sync failed. %1$d change, including any deletion, is saved on this device.</item>
+        <item quantity="other">Sync failed. %1$d changes, including any deletions, are saved on this device.</item>
+    </plurals>
+</resources>

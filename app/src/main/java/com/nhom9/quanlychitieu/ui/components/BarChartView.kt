@@ -35,11 +35,7 @@ class BarChartView @JvmOverloads constructor(
     }
     private val barRect = RectF()
 
-    private var currentData = BarData(
-        labels = listOf("T1", "T2", "T3", "T4"),
-        incomeHeights = listOf(0.60f, 0.75f, 0.85f, 0.65f),
-        expenseHeights = listOf(0.40f, 0.95f, 0.50f, 0.45f)
-    )
+    private var currentData = BarData(emptyList(), emptyList(), emptyList())
 
     init {
         importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_YES
@@ -48,6 +44,7 @@ class BarChartView @JvmOverloads constructor(
 
     fun setChartData(data: BarData) {
         this.currentData = data
+        requestLayout()
         invalidate()
     }
 
@@ -61,8 +58,10 @@ class BarChartView @JvmOverloads constructor(
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         updateTextSize()
         val labelHeight = labelPaint.fontMetrics.run { descent - ascent }
+        val widestLabel = currentData.labels.maxOfOrNull { labelPaint.measureText(it) } ?: 0f
+        val readableWidth = ((widestLabel + dp(16f)) * currentData.labels.size).roundToInt()
         setMeasuredDimension(
-            resolveSize(suggestedMinimumWidth.coerceAtLeast(dp(240f).roundToInt()), widthMeasureSpec),
+            resolveSize(maxOf(suggestedMinimumWidth, dp(240f).roundToInt(), readableWidth), widthMeasureSpec),
             resolveSize(suggestedMinimumHeight.coerceAtLeast((dp(160f) + labelHeight).roundToInt()), heightMeasureSpec)
         )
     }

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_legacy_read_failed">Không đọc được dữ liệu cũ trên Firebase. Hãy kiểm tra kết nối và thử nhập lại.</string>
+    <string name="settings_legacy_invalid_caps">Hạn mức trong dữ liệu cũ không hợp lệ.</string>
+    <string name="settings_legacy_save_caps_failed">Không lưu được hạn mức cũ trên thiết bị. Vui lòng thử nhập lại.</string>
+    <string name="settings_single_cap_warning">Khoản chi %1$s VNĐ vượt hạn mức giao dịch %2$s VNĐ.</string>
+    <string name="settings_daily_cap_warning">Tổng chi trong ngày giao dịch sẽ đạt %1$s VNĐ, vượt hạn mức ngày %2$s VNĐ.</string>
+    <string name="settings_currency_menu">Hiển thị và quy đổi tiền</string>
+    <string name="settings_vnd_format">Định dạng số tiền VNĐ</string>
+    <string name="settings_restore_incomplete">Chưa thể hoàn tất khôi phục. Kiểm tra dung lượng thiết bị rồi mở lại ứng dụng để tiếp tục.</string>
+    <string name="settings_contribution_failed">Chưa thể ghi nhận khoản góp định kỳ. Hãy kiểm tra các mục tiêu trong Ngân sách.</string>
+</resources>

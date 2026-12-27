@@ -15,7 +15,6 @@
     <string name="transaction_detail_edit">Sửa giao dịch</string>
     <string name="transaction_detail_delete">Xóa giao dịch</string>
     <string name="transaction_detail_delete_title">Xóa giao dịch này?</string>
-    <string name="transaction_detail_delete_confirm">%1$s\n%2$s\n%3$s</string>
     <string name="transaction_detail_deleting">Đang xóa giao dịch…</string>
     <string name="transaction_detail_deleted">Đã xóa giao dịch trên thiết bị</string>
     <string name="transaction_detail_delete_failed">Chưa xóa được giao dịch. Vui lòng thử lại.</string>

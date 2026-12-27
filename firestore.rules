@@ -1,0 +1,47 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+    match /users/{userId}/transactions/{transactionId} {
+      allow read, delete: if owns(userId);
+      allow create, update: if owns(userId)
+        && request.resource.data.userId == userId
+        && request.resource.data.id == transactionId
+        && request.resource.data.amount is int
+        && request.resource.data.amount > 0
+        && request.resource.data.type in ['INCOME', 'EXPENSE', 'TRANSFER']
+        && request.resource.data.sourceWallet is string
+        && request.resource.data.sourceWallet.size() > 0
+        && request.resource.data.occurredAt is int;
+    }
+    match /users/{userId}/backups/{backupId} {
+      allow read, delete: if owns(userId);
+      allow create, update: if owns(userId) && backupId == 'finance'
+        && request.resource.data.version == 1
+        && request.resource.data.content is string
+        && request.resource.data.content.size() < 800000;
+    }
+    match /users/{userId}/finance/{key} {
+      function validFinanceRecord(data) {
+        return data.keys().hasOnly(['version', 'userId', 'key', 'kind', 'id', 'content', 'deleted', 'updatedAt'])
+          && data.version is int && data.version == 1
+          && data.userId == userId
+          && data.key == key
+          && data.kind in ['wallets', 'budgets', 'goals', 'caps']
+          && data.id is string && data.id.size() > 0 && data.id.size() <= 120
+          && (data.kind != 'caps' || data.id == 'limits')
+          && data.content is string && data.content.size() <= 100000
+          && data.deleted is bool
+          && data.updatedAt is timestamp && data.updatedAt == request.time;
+      }
+      allow read, delete: if owns(userId);
+      allow create, update: if owns(userId) && validFinanceRecord(request.resource.data);
+    }
+    // Đọc dữ liệu ngân sách/thiết lập từ các phiên bản trước của chính tài khoản.
+    match /users/{userId}/{collection}/{documentId} {
+      allow read: if owns(userId) && collection in ['budgets', 'savings_goals', 'settings'];
+    }
+  }
+}

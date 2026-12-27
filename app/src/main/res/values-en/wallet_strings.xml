@@ -1,0 +1,28 @@
+<resources>
+    <string name="wallet_section_title">Your wallets</string>
+    <string name="wallet_manage_title">Wallets</string>
+    <string name="wallet_total_label">Total wallet balance</string>
+    <string name="wallet_balance_formula">Wallet balance = opening balance + income − expenses + incoming transfers − outgoing transfers.</string>
+    <string name="wallet_storage_note">Wallets sync automatically to your account when you’re online.</string>
+    <string name="wallet_edit_title">Edit wallet</string>
+    <string name="wallet_edit_action">Edit</string>
+    <string name="wallet_edit_description">Edit wallet %1$s</string>
+    <string name="wallet_name_label">Wallet name</string>
+    <string name="wallet_opening_balance_label">Opening balance (VND)</string>
+    <string name="wallet_opening_balance_help">Balance before recorded transactions.</string>
+    <string name="wallet_name_required">Enter a wallet name.</string>
+    <string name="wallet_opening_balance_invalid">Enter a balance from 0 to 1.000.000.000.000 VND.</string>
+    <string name="wallet_save">Save wallet</string>
+    <string name="wallet_delete">Delete wallet</string>
+    <string name="wallet_delete_confirm">Delete the wallet “%1$s”?</string>
+    <string name="wallet_loading">Loading wallets…</string>
+    <string name="wallet_load_failed">Unable to load wallets. Try again.</string>
+    <string name="wallet_empty">No wallets yet. Choose Add wallet to get started.</string>
+    <string name="wallet_missing">This wallet could not be found.</string>
+    <string name="wallet_deleting">Deleting wallet…</string>
+    <string name="wallet_saved">Wallet saved</string>
+    <string name="wallet_deleted">Wallet deleted</string>
+    <string name="wallet_save_failed">Unable to save the wallet. Try again.</string>
+    <string name="wallet_delete_failed">Unable to delete the wallet. Try again.</string>
+    <string name="wallet_total_unavailable">—</string>
+</resources>

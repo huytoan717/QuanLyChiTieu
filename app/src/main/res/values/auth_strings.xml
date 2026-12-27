@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="auth_login">Đăng nhập</string>
+    <string name="auth_register">Đăng ký</string>
+    <string name="auth_create_account">Tạo tài khoản</string>
+    <string name="auth_back_to_login">Quay lại đăng nhập</string>
+    <string name="auth_forgot_password">Quên mật khẩu?</string>
+    <string name="auth_name">Họ và tên</string>
+    <string name="auth_email">Email</string>
+    <string name="auth_password">Mật khẩu</string>
+    <string name="auth_confirm_password">Nhập lại mật khẩu</string>
+    <string name="auth_anonymous_help">Đăng ký để giữ dữ liệu đã dùng trên thiết bị này.</string>
+    <string name="auth_logging_in">Đang đăng nhập…</string>
+    <string name="auth_registering">Đang tạo tài khoản…</string>
+    <string name="auth_sending_reset">Đang gửi yêu cầu đặt lại mật khẩu…</string>
+    <string name="auth_reset_sent">Nếu email đã được đăng ký, bạn sẽ nhận được hướng dẫn đặt lại mật khẩu.</string>
+    <string name="auth_request_failed">Không thể hoàn tất yêu cầu. Vui lòng thử lại.</string>
+</resources>

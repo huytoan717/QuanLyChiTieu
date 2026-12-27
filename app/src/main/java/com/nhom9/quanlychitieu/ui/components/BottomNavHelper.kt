@@ -11,6 +11,7 @@ import androidx.core.view.AccessibilityDelegateCompat
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import androidx.appcompat.widget.TooltipCompat
 import com.nhom9.quanlychitieu.R
 import com.nhom9.quanlychitieu.ui.account.AccountActivity
 import com.nhom9.quanlychitieu.ui.budget.BudgetActivity
@@ -55,6 +56,7 @@ object BottomNavHelper {
             button?.apply {
                 this.isSelected = isSelected
                 contentDescription = txt?.text
+                TooltipCompat.setTooltipText(this, txt?.text)
                 ViewCompat.setScreenReaderFocusable(this, true)
                 ViewCompat.setAccessibilityDelegate(this, object : AccessibilityDelegateCompat() {
                     override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfoCompat) {

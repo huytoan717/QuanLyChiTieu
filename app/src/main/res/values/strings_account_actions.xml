@@ -1,0 +1,71 @@
+<resources>
+    <string name="settings_lock_missing_title">Chưa có khóa thiết bị</string>
+    <string name="settings_lock_missing_message">Hãy đặt PIN, mật khẩu hoặc đăng ký vân tay trong Cài đặt của điện thoại trước.</string>
+    <string name="settings_lock_unchanged">Chưa thay đổi cài đặt khóa.</string>
+    <string name="settings_theme_title">Chế độ giao diện</string>
+    <string name="settings_language_title">Ngôn ngữ hiển thị</string>
+    <string name="settings_save">Lưu</string>
+    <string name="settings_close">Đóng</string>
+    <string name="settings_name_length">Nhập họ tên từ 2 đến 60 ký tự.</string>
+    <string name="settings_current_password">Mật khẩu hiện tại</string>
+    <string name="settings_new_password">Mật khẩu mới (ít nhất 6 ký tự)</string>
+    <string name="settings_confirm_new_password">Nhập lại mật khẩu mới</string>
+    <string name="settings_current_password_required">Nhập mật khẩu hiện tại.</string>
+    <string name="settings_password_min_length">Cần ít nhất 6 ký tự.</string>
+    <string name="settings_password_mismatch">Mật khẩu chưa khớp.</string>
+    <string name="settings_name_saved">Đã cập nhật họ tên.</string>
+    <string name="settings_name_save_failed">Không lưu được họ tên. Kiểm tra mạng rồi thử lại.</string>
+    <string name="settings_password_inputs_invalid">Nhập mật khẩu hiện tại và mật khẩu mới từ 6 ký tự. Hai ô mật khẩu mới phải giống nhau.</string>
+    <string name="settings_password_auth_failed">Không xác thực được mật khẩu hiện tại. Kiểm tra mật khẩu và kết nối mạng.</string>
+    <string name="settings_password_updated">Đã đổi mật khẩu.</string>
+    <string name="settings_password_change_failed">Chưa đổi được mật khẩu. Hãy dùng mật khẩu mạnh hơn và thử lại.</string>
+    <string name="settings_currency_title">Quy đổi tiền tệ</string>
+    <string name="settings_currency_info">Dữ liệu gốc vẫn dùng VNĐ. Nhập tỷ giá bạn muốn dùng để tham khảo. Ứng dụng không tự cập nhật tỷ giá.</string>
+    <string name="settings_currency_amount">Số tiền VNĐ</string>
+    <string name="settings_currency_code">Mã ngoại tệ, ví dụ USD</string>
+    <string name="settings_currency_rate">1 đơn vị ngoại tệ bằng bao nhiêu VNĐ?</string>
+    <string name="settings_currency_convert">Quy đổi</string>
+    <string name="settings_currency_amount_invalid">Nhập số tiền VNĐ hợp lệ.</string>
+    <string name="settings_currency_code_invalid">Nhập mã tiền tệ gồm 3 chữ cái.</string>
+    <string name="settings_currency_rate_invalid">Tỷ giá phải lớn hơn 0.</string>
+    <string name="settings_currency_result">%1$s VNĐ ≈ %2$s %3$s</string>
+    <string name="settings_help_title">Hướng dẫn sử dụng</string>
+    <string name="settings_help_body">1. Ví. Tạo ví và nhập số dư ban đầu. Số dư hiện tại tự tính từ thu, chi và chuyển tiền.\n\n2. Giao dịch. Nhấn + để thêm. Nhấn một giao dịch để xem, sửa hoặc xóa. Có thể nhập giọng nói hoặc đọc ảnh hóa đơn. Hãy kiểm tra kết quả trước khi lưu.\n\n3. Ngân sách. Đặt hạn mức theo danh mục. Hũ tiết kiệm ghi nhận tiến độ riêng, không tự trừ tiền trong ví. Nạp định kỳ được ghi nhận khi mở lại ứng dụng.\n\n4. Báo cáo. Xem tuần, tháng, năm. Xuất CSV, Excel hoặc PDF tại Tài khoản.\n\n5. Đồng bộ. Giao dịch, ví, ngân sách, mục tiêu và hạn mức tự đồng bộ khi có mạng. Trên máy mới, hãy đăng nhập cùng tài khoản để nhận dữ liệu.\n\n6. Tài khoản. Dữ liệu lưu theo tài khoản. Đăng xuất không xóa dữ liệu trên máy. Khóa ứng dụng dùng bảo mật của thiết bị.</string>
+    <string name="cloud_backup_title">Đồng bộ dữ liệu</string>
+    <string name="cloud_backup_description">Giao dịch, ví, ngân sách, mục tiêu và hạn mức tự đồng bộ trên các thiết bị dùng cùng tài khoản. Thay đổi khi mất mạng được lưu trên máy và gửi khi có kết nối.</string>
+    <string name="cloud_backup_sync_loading">Đang đọc dữ liệu trên thiết bị…</string>
+    <string name="cloud_backup_sync_retry">Thử đồng bộ lại</string>
+    <string name="cloud_backup_sync_load_failed">Không đọc được dữ liệu trên thiết bị.</string>
+    <string name="cloud_backup_sync_failed">Chưa thể đồng bộ. Dữ liệu vẫn được lưu trên thiết bị.</string>
+    <string name="cloud_backup_sync_up_to_date">Đã đồng bộ dữ liệu.</string>
+    <string name="cloud_backup_sync_active">Đang đồng bộ…</string>
+    <string name="cloud_backup_sync_waiting">Đang chờ kết nối để đồng bộ.</string>
+    <string name="app_lock_locked">Ứng dụng đã khóa</string>
+    <string name="app_lock_unlock">Mở khóa</string>
+    <string name="app_lock_unavailable">Hãy bật khóa màn hình trong cài đặt thiết bị, hoặc đăng xuất để dùng tài khoản khác.</string>
+    <string name="app_lock_still_locked">Chưa mở khóa</string>
+    <string name="app_lock_prompt_title">Mở khóa Quản lý chi tiêu</string>
+    <string name="app_lock_prompt_subtitle">Dùng vân tay, khuôn mặt hoặc mã khóa thiết bị</string>
+    <string name="debug_seed_title">Nạp dữ liệu mẫu (Debug)</string>
+    <string name="debug_seed_subtitle">Thêm 43 giao dịch giả để test gợi ý danh mục</string>
+    <string name="debug_seed_action">Nạp</string>
+    <string name="debug_seed_confirm_title">Nạp dữ liệu mẫu?</string>
+    <string name="debug_seed_confirm_message">Thêm tối đa 43 giao dịch thu/chi mẫu vào tài khoản hiện tại để kiểm thử gợi ý Content-based.</string>
+    <string name="debug_seed_confirm_positive">Nạp dữ liệu</string>
+    <string name="debug_seed_added">Đã nạp %1$d giao dịch mẫu.</string>
+    <string name="debug_seed_already_present">Dữ liệu mẫu đã có sẵn trong tài khoản.</string>
+    <string name="debug_seed_failed">Không nạp được dữ liệu mẫu.</string>
+
+    <string-array name="settings_theme_names">
+        <item>Tối</item>
+        <item>Sáng</item>
+        <item>Theo thiết bị</item>
+    </string-array>
+    <string-array name="settings_language_names" translatable="false">
+        <item>Tiếng Việt</item>
+        <item>English</item>
+    </string-array>
+    <plurals name="cloud_backup_changes_pending">
+        <item quantity="other">%1$d thay đổi đang chờ đồng bộ.</item>
+    </plurals>
+</resources>

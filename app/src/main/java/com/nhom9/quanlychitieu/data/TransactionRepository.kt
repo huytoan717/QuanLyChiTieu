@@ -12,7 +12,9 @@ data class TransactionSnapshot(
     val pendingIds: Set<String>,
     val syncFailed: Boolean = false,
     val loadFailed: Boolean = false,
-    val wallets: List<Wallet> = emptyList()
+    val wallets: List<Wallet> = emptyList(),
+    val connected: Boolean = false,
+    val syncing: Boolean = false
 )
 
 /** One local source for every screen; remote changes never overwrite pending local work. */
@@ -27,6 +29,7 @@ class TransactionRepository(
     private var started = false
     private var syncing = false
     private var syncFailed = false
+    private var connected = false
     @Volatile private var closed = false
 
     fun observe(listener: (TransactionSnapshot) -> Unit): AutoCloseable {
@@ -49,6 +52,18 @@ class TransactionRepository(
         }
     }
 
+    fun readSnapshot(onComplete: (Result<TransactionSnapshot>) -> Unit) {
+        TransactionStore.io.execute {
+            val result = runCatching { store {
+                TransactionSnapshot(it.all(), it.pending().map { row -> row.transaction.id }.toSet(),
+                    syncFailed, wallets = it.wallets(), connected = connected, syncing = syncing)
+            } }
+            main.post { if (!closed) onComplete(result) }
+        }
+    }
+
+    fun refresh() { TransactionStore.io.execute { publish() } }
+
     fun containsDraft(id: String, onComplete: (Result<Boolean>) -> Unit) {
         TransactionStore.io.execute {
             val result = runCatching { store { it.containsDraft(id) } }
@@ -70,6 +85,29 @@ class TransactionRepository(
     fun deleteWallet(id: String, onComplete: (Result<Unit>) -> Unit) =
         mutate(onComplete) { it.deleteWallet(id) }
 
+    internal fun seedDebugSamples(onComplete: (Result<Int>) -> Unit) {
+        TransactionStore.io.execute {
+            var inserted = 0
+            val result = runCatching {
+                store { store ->
+                    val wallets = store.wallets()
+                    require(wallets.isNotEmpty()) { "Cần ít nhất một ví để nạp dữ liệu mẫu." }
+                    val samples = DebugSampleTransactions.build(wallets)
+                    samples.forEach { sample ->
+                        if (!store.containsDraft(sample.id)) {
+                            store.createPending(sample)
+                            inserted++
+                        }
+                    }
+                }
+                inserted
+            }
+            publish()
+            main.post { if (!closed) onComplete(result) }
+            if (result.isSuccess && inserted > 0) startSync()
+        }
+    }
+
     private fun mutate(onComplete: (Result<Unit>) -> Unit, action: (TransactionStore) -> Unit) {
         TransactionStore.io.execute {
             val result = runCatching { store(action) }
@@ -82,6 +120,7 @@ class TransactionRepository(
     fun retrySync() {
         TransactionStore.io.execute {
             syncFailed = false
+            connected = false
             if (!syncing) {
                 remote.close()
                 started = false
@@ -99,6 +138,7 @@ class TransactionRepository(
                 if (!closed) remote.listen({ rows, authoritative, complete ->
                     TransactionStore.io.execute {
                         if (!closed) {
+                            connected = authoritative && complete
                             val result = runCatching { store { it.mergeRemote(rows, authoritative, complete) } }
                             if (result.isFailure) syncFailed = true
                             publish()
@@ -106,7 +146,7 @@ class TransactionRepository(
                         }
                     }
                 }, {
-                    TransactionStore.io.execute { syncFailed = true; publish() }
+                    TransactionStore.io.execute { connected = false; syncFailed = true; publish() }
                 })
             }
         }
@@ -121,6 +161,7 @@ class TransactionRepository(
             return
         } ?: return
         syncing = true
+        publish()
         main.post {
             if (!closed) remote.write(pending) { success ->
                 TransactionStore.io.execute {
@@ -141,7 +182,7 @@ class TransactionRepository(
         if (closed) return
         val snapshot = runCatching {
             store { TransactionSnapshot(it.all(), it.pending().map { p -> p.transaction.id }.toSet(),
-                syncFailed, wallets = it.wallets()) }
+                syncFailed, wallets = it.wallets(), connected = connected, syncing = syncing) }
         }.getOrElse { TransactionSnapshot(emptyList(), emptySet(), syncFailed, loadFailed = true) }
         main.post { if (!closed) listeners.forEach { it(snapshot) } }
     }
@@ -159,7 +200,16 @@ class TransactionRepository(
         @Volatile private var instance: TransactionRepository? = null
 
         fun get(context: Context): TransactionRepository = instance ?: synchronized(this) {
-            instance ?: TransactionRepository(context).also { instance = it }
+            instance ?: run {
+                val uid = requireNotNull(AuthRepository.currentUser()?.uid) { "Bạn chưa đăng nhập." }
+                TransactionRepository(context, AccountSession.databaseName(context, uid),
+                    FirestoreTransactionRemote(uid)).also { instance = it }
+            }
+        }
+
+        fun resetSession() = synchronized(this) {
+            instance?.close()
+            instance = null
         }
 
         /** Allows an isolated database/transport in instrumentation, without touching user data. */

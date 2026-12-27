@@ -24,9 +24,16 @@
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/btnAllCategories"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
+            android:minHeight="48dp"
+            android:gravity="center"
+            android:paddingHorizontal="8dp"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
             android:text="@string/layout_category_section_2_text"
             android:textColor="@color/text_secondary"
             android:textSize="13sp" />
@@ -73,7 +80,8 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:layout_gravity="center"
-                            android:contentDescription="@string/activity_add_transaction_cat_transport_contentdescription"
+                            android:contentDescription="@null"
+                            android:importantForAccessibility="no"
                             android:src="@drawable/ic_car"
                             app:tint="@color/cyan_accent" />
                     </FrameLayout>
@@ -90,7 +98,7 @@
                         android:background="@drawable/bg_badge_cyan"
                         android:paddingHorizontal="8dp"
                         android:paddingVertical="3dp"
-                        android:text="15%"
+                        android:text="@string/home_zero_percent"
                         android:textColor="@color/cyan_accent"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -101,7 +109,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="Di chuyển"
+                    android:text="@string/home_transport"
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
 
@@ -111,7 +119,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="630.000 VNĐ"
+                    android:text="@string/wallet_integration_zero_amount"
                     android:textColor="@color/text_primary"
                     android:textSize="15sp"
                     android:textStyle="bold" />
@@ -155,7 +163,8 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:layout_gravity="center"
-                            android:contentDescription="Ăn uống"
+                            android:contentDescription="@null"
+                            android:importantForAccessibility="no"
                             android:src="@drawable/ic_utensils"
                             app:tint="@color/pink_accent" />
                     </FrameLayout>
@@ -172,7 +181,7 @@
                         android:background="@drawable/bg_badge_pink"
                         android:paddingHorizontal="8dp"
                         android:paddingVertical="3dp"
-                        android:text="30%"
+                        android:text="@string/home_zero_percent"
                         android:textColor="@color/pink_accent"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -183,7 +192,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="Ăn uống &amp; Cà phê"
+                    android:text="@string/home_food"
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
 
@@ -193,7 +202,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="1.260.000 VNĐ"
+                    android:text="@string/wallet_integration_zero_amount"
                     android:textColor="@color/text_primary"
                     android:textSize="15sp"
                     android:textStyle="bold" />
@@ -247,7 +256,8 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:layout_gravity="center"
-                            android:contentDescription="Thuê nhà"
+                            android:contentDescription="@null"
+                            android:importantForAccessibility="no"
                             android:src="@drawable/ic_house"
                             app:tint="@color/yellow_accent" />
                     </FrameLayout>
@@ -264,7 +274,7 @@
                         android:background="@drawable/bg_badge_yellow"
                         android:paddingHorizontal="8dp"
                         android:paddingVertical="3dp"
-                        android:text="25%"
+                        android:text="@string/home_zero_percent"
                         android:textColor="@color/yellow_accent"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -275,7 +285,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="Thuê nhà &amp; Hóa đơn"
+                    android:text="@string/home_housing"
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
 
@@ -285,7 +295,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="1.050.000 VNĐ"
+                    android:text="@string/wallet_integration_zero_amount"
                     android:textColor="@color/text_primary"
                     android:textSize="15sp"
                     android:textStyle="bold" />
@@ -329,7 +339,8 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:layout_gravity="center"
-                            android:contentDescription="Mua sắm"
+                            android:contentDescription="@null"
+                            android:importantForAccessibility="no"
                             android:src="@drawable/ic_shopping_cart"
                             app:tint="@color/green_accent" />
                     </FrameLayout>
@@ -346,7 +357,7 @@
                         android:background="@drawable/bg_badge_green"
                         android:paddingHorizontal="8dp"
                         android:paddingVertical="3dp"
-                        android:text="20%"
+                        android:text="@string/home_zero_percent"
                         android:textColor="@color/green_accent"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -357,7 +368,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="Mua sắm &amp; Giải trí"
+                    android:text="@string/home_shopping"
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
 
@@ -367,7 +378,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="840.000 VNĐ"
+                    android:text="@string/wallet_integration_zero_amount"
                     android:textColor="@color/text_primary"
                     android:textSize="15sp"
                     android:textStyle="bold" />

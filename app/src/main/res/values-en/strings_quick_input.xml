@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="quick_input_voice_title">Enter by voice</string>
+    <string name="quick_input_voice_prompt">Say the transaction details and amount</string>
+    <string name="quick_input_voice_review">Review voice input</string>
+    <string name="quick_input_voice_unavailable">No speech recognition app is available on this device.</string>
+    <string name="quick_input_voice_cancelled">Voice input canceled.</string>
+    <string name="quick_input_voice_empty">No speech was recognized. Try again.</string>
+    <string name="quick_input_voice_failed">Speech recognition failed. Try again.</string>
+
+    <string name="quick_input_receipt_title">Scan receipt</string>
+    <string name="quick_input_receipt_hint">Choose a photo or photograph the receipt</string>
+    <string name="quick_input_pick_photo">Choose photo</string>
+    <string name="quick_input_take_photo">Take photo</string>
+    <string name="quick_input_camera_unavailable">No camera app is available on this device.</string>
+    <string name="quick_input_camera_failed">Unable to open the camera. You can choose an existing photo.</string>
+    <string name="quick_input_picker_unavailable">Unable to open the photo picker.</string>
+    <string name="quick_input_receipt_reading">Reading receipt…</string>
+    <string name="quick_input_receipt_empty">No text was found. Try a clearer photo.</string>
+    <string name="quick_input_image_unreadable">Unable to read this photo. Try another photo.</string>
+    <string name="quick_input_receipt_failed">Receipt recognition failed. Try again.</string>
+    <string name="quick_input_receipt_review">Review receipt</string>
+
+    <string name="quick_input_review_hint">Recognition can make mistakes. Check and correct the amount and note before applying.</string>
+    <string name="quick_input_amount_not_found">No amount was found. You can enter an amount or keep the value on the form.</string>
+    <string name="quick_input_amount_label">Amount (VND)</string>
+    <string name="quick_input_note_label">Note</string>
+    <string name="quick_input_recognized_label">Recognized text</string>
+    <string name="quick_input_apply">Apply</string>
+</resources>

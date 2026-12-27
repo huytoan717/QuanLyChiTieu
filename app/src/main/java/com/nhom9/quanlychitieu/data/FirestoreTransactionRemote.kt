@@ -12,7 +12,7 @@ interface TransactionRemote : AutoCloseable {
     fun write(pending: TransactionStore.Pending, onComplete: (Boolean) -> Unit)
 }
 
-class FirestoreTransactionRemote : TransactionRemote {
+class FirestoreTransactionRemote(private val ownerUid: String? = AuthRepository.currentUser()?.uid) : TransactionRemote {
     private var registration: ListenerRegistration? = null
     private var generation = 0
 
@@ -21,7 +21,7 @@ class FirestoreTransactionRemote : TransactionRemote {
         registration?.remove()
         FinanceRepository.ensureAuthenticated { uid ->
             if (currentGeneration != generation) return@ensureAuthenticated
-            if (uid == null) {
+            if (uid == null || uid != ownerUid) {
                 onError()
                 return@ensureAuthenticated
             }
@@ -56,7 +56,7 @@ class FirestoreTransactionRemote : TransactionRemote {
 
     override fun write(pending: TransactionStore.Pending, onComplete: (Boolean) -> Unit) {
         FinanceRepository.ensureAuthenticated { uid ->
-            if (uid == null) {
+            if (uid == null || uid != ownerUid) {
                 onComplete(false)
                 return@ensureAuthenticated
             }

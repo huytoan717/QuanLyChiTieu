@@ -1,0 +1,17 @@
+<resources>
+    <string name="auth_login">Log in</string>
+    <string name="auth_register">Sign up</string>
+    <string name="auth_create_account">Create account</string>
+    <string name="auth_back_to_login">Back to login</string>
+    <string name="auth_forgot_password">Forgot password?</string>
+    <string name="auth_name">Full name</string>
+    <string name="auth_email">Email</string>
+    <string name="auth_password">Password</string>
+    <string name="auth_confirm_password">Confirm password</string>
+    <string name="auth_anonymous_help">Sign up to keep the data already on this device.</string>
+    <string name="auth_logging_in">Logging in…</string>
+    <string name="auth_registering">Creating account…</string>
+    <string name="auth_sending_reset">Sending password reset request…</string>
+    <string name="auth_reset_sent">If this email is registered, you will receive instructions to reset your password.</string>
+    <string name="auth_request_failed">Unable to complete the request. Try again.</string>
+</resources>

@@ -1,0 +1,16 @@
+<resources>
+    <string name="home_no_budget">Chưa đặt ngân sách</string>
+    <string name="home_chart_description">Thu và chi thực tế theo từng ngày trong tháng hiện tại.</string>
+    <string name="notifications_back">Quay lại</string>
+    <string name="notifications_title">Thông báo</string>
+    <string name="notifications_read_error">Không đọc được dữ liệu. Hãy mở lại màn hình.</string>
+    <string name="notifications_budget_over">%1$s đã đạt/vượt hạn mức: %2$s / %3$s VNĐ.</string>
+    <string name="notifications_budget_near">%1$s đã dùng từ 80%% ngân sách: %2$s / %3$s VNĐ.</string>
+    <string name="notifications_daily">Chi hôm nay đã đạt/vượt hạn mức: %1$s / %2$s VNĐ.</string>
+    <string name="notifications_goal_done">Đã hoàn thành mục tiêu: %1$s.</string>
+    <string name="notifications_sync_error">Chưa kết nối được Firebase. Dữ liệu vẫn được giữ trên máy.</string>
+    <plurals name="notifications_pending">
+        <item quantity="other">Có %1$d giao dịch chờ đồng bộ.</item>
+    </plurals>
+    <string name="notifications_empty">Chưa có cảnh báo. Danh sách sẽ cập nhật theo ngân sách, hạn mức ngày và tiến độ tiết kiệm của bạn.</string>
+</resources>

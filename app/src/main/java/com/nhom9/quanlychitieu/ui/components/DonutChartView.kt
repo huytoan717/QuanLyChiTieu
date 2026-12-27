@@ -18,15 +18,15 @@ class DonutChartView @JvmOverloads constructor(
 ) : View(context, attrs, defStyleAttr) {
 
     data class DonutData(
-        val topLabel: String = "TỔNG CHI MẪU",
-        val amountText: String = "8.450.000",
-        val unitText: String = "VNĐ",
-        val percentages: List<Int> = listOf(35, 25, 25, 15)
+        val topLabel: String,
+        val amountText: String,
+        val unitText: String,
+        val fractions: List<Float>
     )
 
     private val segmentPaints = listOf(
         R.color.chart_category_shopping,
-        R.color.chart_category_transport,
+        R.color.report_chart_transport,
         R.color.chart_category_home,
         R.color.chart_category_entertainment
     ).map { colorId ->
@@ -44,7 +44,7 @@ class DonutChartView @JvmOverloads constructor(
         textPaint(R.color.text_secondary, false)
     )
 
-    private var currentData = DonutData()
+    private var currentData = DonutData("", "", "", emptyList())
     private val oval = RectF()
 
     init {
@@ -98,10 +98,10 @@ class DonutChartView @JvmOverloads constructor(
         oval.set(left, top, left + size, top + size)
 
         var startAngle = -90f
-        currentData.percentages.forEachIndexed { index, percentage ->
-            val sweep = percentage * 3.6f
+        currentData.fractions.forEachIndexed { index, fraction ->
+            val sweep = fraction * 360f
             val paint = segmentPaints.getOrElse(index) { segmentPaints.last() }
-            canvas.drawArc(oval, startAngle + 2f, sweep - 4f, false, paint)
+            if (sweep > 0f) canvas.drawArc(oval, startAngle, sweep, false, paint)
             startAngle += sweep
         }
 
@@ -110,7 +110,11 @@ class DonutChartView @JvmOverloads constructor(
         labels.forEachIndexed { index, label ->
             val paint = textPaints[index]
             val metrics = paint.fontMetrics
-            canvas.drawText(label, width / 2f, textTop - metrics.ascent, paint)
+            val baseline = textTop - metrics.ascent
+            val labelWidth = paint.measureText(label)
+            val space = if (textBelowRing()) width - dp(16f) else size * 0.85f - dp(14f)
+            if (space > 0 && labelWidth > space) paint.textSize *= space / labelWidth
+            canvas.drawText(label, width / 2f, baseline, paint)
             textTop += metrics.descent - metrics.ascent + if (index < 2) dp(4f) else 0f
         }
     }

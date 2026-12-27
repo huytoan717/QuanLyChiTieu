@@ -10,14 +10,16 @@ import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import com.nhom9.quanlychitieu.ui.components.SecureActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import com.nhom9.quanlychitieu.R
+import com.nhom9.quanlychitieu.data.AccountSession
 import com.nhom9.quanlychitieu.model.VndAmount
 import com.nhom9.quanlychitieu.ui.components.UiChrome
 
-class EditWalletActivity : AppCompatActivity() {
+class EditWalletActivity : SecureActivity() {
     private lateinit var viewModel: WalletEditViewModel
     private lateinit var name: EditText
     private lateinit var openingBalance: EditText
@@ -27,6 +29,7 @@ class EditWalletActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!AccountSession.requireLogin(this)) return
         setContentView(R.layout.activity_edit_wallet)
         UiChrome.setup(this, R.id.main_edit_wallet, includeIme = true)
 

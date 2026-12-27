@@ -1,0 +1,5 @@
+<resources>
+    <string name="auth_home_greeting">Hello, %1$s 👋</string>
+    <string name="auth_logout_confirmation">Log out of this account?</string>
+    <string name="auth_logout_cancel">Cancel</string>
+</resources>

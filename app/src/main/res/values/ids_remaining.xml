@@ -1,0 +1,6 @@
+<resources>
+    <item name="cloudBackupRoot" type="id" />
+    <item name="btnEditProfile" type="id" />
+    <item name="btnChangePassword" type="id" />
+    <item name="notificationRoot" type="id" />
+</resources>

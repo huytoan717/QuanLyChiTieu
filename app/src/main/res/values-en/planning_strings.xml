@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planning_screen_title">Budgets and goals</string>
+    <string name="planning_budget_section">Category budgets</string>
+    <string name="planning_savings_section">Savings goals</string>
+    <string name="planning_add_budget">Add budget</string>
+    <string name="planning_add_goal">Add goal</string>
+    <string name="planning_empty_budgets">No budgets yet.</string>
+    <string name="planning_empty_goals">No savings goals yet.</string>
+    <string name="planning_allocation_help">Savings are tracked within each goal. Deposits and withdrawals here do not create transactions or change wallet balances.</string>
+    <string name="planning_recurrence_help">When you return to the app, it applies contributions due since you enabled the schedule. For shorter months, it uses the last day of the month.</string>
+    <string name="planning_monthly_total">Total monthly budget</string>
+    <string name="planning_remaining">Remaining budget</string>
+    <string name="planning_month_ends">Until month end</string>
+    <string name="planning_vnd">%1$s VND</string>
+    <string name="planning_percent">%1$d%%</string>
+    <string name="planning_total_spent">Spent in budgeted categories %1$s</string>
+    <string name="planning_spending_unavailable">Transaction data is unavailable.</string>
+    <string name="planning_daily_allowance">%1$s/day</string>
+    <string name="planning_budget_amounts">Spent %1$s / %2$s</string>
+    <string name="planning_limit_summary">Limit %1$s</string>
+    <string name="planning_budget_over">%1$d%% · Over budget</string>
+    <string name="planning_budget_reached">%1$d%% · At the limit</string>
+    <string name="planning_budget_close">%1$d%% · Near the limit</string>
+    <string name="planning_budget_within">%1$d%% · Within budget</string>
+    <string name="planning_goal_amounts">Saved %1$s / %2$s</string>
+    <string name="planning_goal_completed">Goal reached</string>
+    <string name="planning_status_no_date">%1$s · No target date</string>
+    <string name="planning_status_date">%1$s · Target date %2$s</string>
+    <string name="planning_contribution_summary">%1$s scheduled each month on day %2$d</string>
+    <string name="planning_deposit">Deposit</string>
+    <string name="planning_withdraw">Withdraw</string>
+    <string name="planning_edit">Edit</string>
+    <string name="planning_edit_named">Edit %1$s</string>
+    <string name="planning_deposit_named">Deposit into %1$s</string>
+    <string name="planning_withdraw_named">Withdraw from %1$s</string>
+    <string name="planning_edit_budget">Edit budget</string>
+    <string name="planning_edit_goal">Edit goal</string>
+    <string name="planning_category">Category</string>
+    <string name="planning_monthly_limit">Monthly limit (VND)</string>
+    <string name="planning_goal_name">Goal name</string>
+    <string name="planning_target_amount">Target amount (VND)</string>
+    <string name="planning_choose_date">Choose target date</string>
+    <string name="planning_monthly_contribution">Monthly contribution</string>
+    <string name="planning_contribution_amount">Monthly contribution (VND)</string>
+    <string name="planning_contribution_day">Day of the month (1–31)</string>
+    <string name="planning_amount">Amount (VND)</string>
+    <string name="planning_deposit_title">Deposit into goal</string>
+    <string name="planning_withdraw_title">Withdraw from goal</string>
+    <string name="planning_current_savings">%1$s has %2$s saved</string>
+    <string name="planning_cancel">Cancel</string>
+    <string name="planning_save">Save</string>
+    <string name="planning_delete">Delete</string>
+    <string name="planning_delete_budget_title">Delete budget?</string>
+    <string name="planning_delete_budget_message">Remove the %1$s budget from your monthly plan?</string>
+    <string name="planning_delete_goal_title">Delete goal?</string>
+    <string name="planning_delete_goal_message">Delete %1$s and its tracked savings?</string>
+    <string name="planning_delete_failed">Couldn’t delete. Try again.</string>
+    <string name="planning_save_failed">Couldn’t save. Check the details and try again.</string>
+    <string name="planning_load_failed">Couldn’t load your budgets and savings goals.</string>
+    <string name="planning_recurrence_failed">Couldn’t apply scheduled contributions. Check the amounts and reopen Budgets.</string>
+    <string name="planning_all_categories_used">All categories already have a monthly budget.</string>
+    <string name="planning_invalid_name">Goal names must contain 1 to 120 characters.</string>
+    <string name="planning_invalid_day">Enter a day from 1 to 31.</string>
+    <string name="planning_invalid_amount">Enter a positive whole amount.</string>
+    <string name="planning_insufficient_savings">That amount exceeds the tracked savings.</string>
+    <string name="planning_caps_title">Daily and per-transaction limits</string>
+    <string name="planning_caps_configure">Configure</string>
+    <string name="planning_cap_off">Off</string>
+    <string name="planning_cap_summary">Per transaction %1$s · Per day %2$s</string>
+    <plurals name="planning_remaining_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <string-array name="planning_categories">
+        <item>Food &amp; coffee</item>
+        <item>Transport &amp; fuel</item>
+        <item>Housing &amp; bills</item>
+        <item>Shopping &amp; leisure</item>
+        <item>Entertainment &amp; games</item>
+        <item>Health &amp; medical</item>
+        <item>Education</item>
+        <item>Other</item>
+    </string-array>
+</resources>

@@ -3,7 +3,6 @@
     <string name="transaction_amount_invalid_or_large">Số tiền không hợp lệ hoặc quá lớn. Vui lòng kiểm tra lại.</string>
     <string name="transaction_amount_required">Nhập số tiền lớn hơn 0, ví dụ 150.000.</string>
     <string name="transaction_checking">Đang kiểm tra…</string>
-    <string name="transaction_saved">Đã lưu giao dịch trên thiết bị</string>
     <string name="transaction_save_failed">Chưa lưu được giao dịch. Dữ liệu nhập vẫn còn, vui lòng thử lại.</string>
     <string name="transaction_source_wallet">Ví gửi</string>
     <string name="transaction_wallet">Ví giao dịch</string>
@@ -21,17 +20,16 @@
     <string name="transaction_discard_message">Giao dịch này chưa được lưu.</string>
     <string name="transaction_keep_editing">Tiếp tục nhập</string>
     <string name="transaction_discard">Bỏ thay đổi</string>
+    <string name="transaction_category_suggestion_apply">Gợi ý: %1$s (%2$d%% · %3$s) — Chạm để chọn</string>
+    <string name="transaction_category_suggestion_apply_simple">Gợi ý: %1$s (%2$d%%) — Chạm để chọn</string>
+    <string name="transaction_category_suggestion_matched">Khớp thói quen: %1$s (%2$d%% · %3$s)</string>
+    <string name="transaction_category_suggestion_matched_simple">Khớp thói quen: %1$s (%2$d%%)</string>
 
     <!-- Display labels only. Stored values remain stable in AddTransactionActivity. -->
     <string-array name="transaction_amount_labels">
         <item>SỐ TIỀN CHI TIÊU (VNĐ)</item>
         <item>SỐ TIỀN THU NHẬP (VNĐ)</item>
         <item>SỐ TIỀN CHUYỂN KHOẢN (VNĐ)</item>
-    </string-array>
-    <string-array name="transaction_wallet_labels">
-        <item>Tiền mặt</item>
-        <item>Tài khoản cá nhân</item>
-        <item>Ví điện tử</item>
     </string-array>
     <string-array name="transaction_expense_labels">
         <item>Ăn uống</item>

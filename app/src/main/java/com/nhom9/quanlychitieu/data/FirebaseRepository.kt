@@ -19,22 +19,7 @@ object FirebaseRepository {
     private val db: FirebaseFirestore by lazy { FirebaseFirestore.getInstance() }
 
     fun ensureAuthenticated(onComplete: (String?) -> Unit) {
-        val currentUser = auth.currentUser
-        if (currentUser != null) {
-            onComplete(currentUser.uid)
-        } else {
-            auth.signInAnonymously()
-                .addOnSuccessListener { result ->
-                    val uid = result.user?.uid
-                    Log.d(TAG, "Anonymous Auth successful: $uid")
-                    if (uid != null) seedInitialDataIfEmpty(uid)
-                    onComplete(uid)
-                }
-                .addOnFailureListener { e ->
-                    Log.e(TAG, "Auth failed: ${e.message}", e)
-                    onComplete(null)
-                }
-        }
+        FinanceRepository.ensureAuthenticated(onComplete)
     }
 
     private fun seedInitialDataIfEmpty(uid: String) {

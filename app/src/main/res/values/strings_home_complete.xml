@@ -1,0 +1,10 @@
+<resources>
+    <string name="home_recent_heading">Giao dịch gần đây</string>
+    <string name="home_recent_subtitle">3 giao dịch mới nhất</string>
+    <string name="home_view_all">Xem tất cả</string>
+    <string name="home_transport">Di chuyển</string>
+    <string name="home_food">Ăn uống &amp; Cà phê</string>
+    <string name="home_housing">Thuê nhà &amp; Hóa đơn</string>
+    <string name="home_shopping">Mua sắm &amp; Giải trí</string>
+    <string name="home_zero_percent" formatted="false">0%</string>
+</resources>

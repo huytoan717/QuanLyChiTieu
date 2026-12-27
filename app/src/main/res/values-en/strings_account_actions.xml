@@ -1,0 +1,68 @@
+<resources>
+    <string name="settings_lock_missing_title">Set up a device lock</string>
+    <string name="settings_lock_missing_message">Set a PIN or password or add a fingerprint in your device settings.</string>
+    <string name="settings_lock_unchanged">The app lock setting was unchanged.</string>
+    <string name="settings_theme_title">Theme</string>
+    <string name="settings_language_title">Display language</string>
+    <string name="settings_save">Save</string>
+    <string name="settings_close">Close</string>
+    <string name="settings_name_length">Enter a name between 2 and 60 characters.</string>
+    <string name="settings_current_password">Current password</string>
+    <string name="settings_new_password">New password (at least 6 characters)</string>
+    <string name="settings_confirm_new_password">Confirm new password</string>
+    <string name="settings_current_password_required">Enter your current password.</string>
+    <string name="settings_password_min_length">Enter at least 6 characters.</string>
+    <string name="settings_password_mismatch">The passwords do not match.</string>
+    <string name="settings_name_saved">Name updated.</string>
+    <string name="settings_name_save_failed">Unable to save your name. Check your connection and try again.</string>
+    <string name="settings_password_inputs_invalid">Enter your current password and confirm a new password of at least 6 characters.</string>
+    <string name="settings_password_auth_failed">Unable to verify your current password. Check the password and your connection.</string>
+    <string name="settings_password_updated">Password changed.</string>
+    <string name="settings_password_change_failed">Unable to change your password. Try again with a stronger password.</string>
+    <string name="settings_currency_title">Currency conversion</string>
+    <string name="settings_currency_info">Your original amounts stay in VND. Enter an exchange rate to calculate an estimate. Exchange rates are entered manually.</string>
+    <string name="settings_currency_amount">Amount (VND)</string>
+    <string name="settings_currency_code">Currency code, e.g. USD</string>
+    <string name="settings_currency_rate">VND per unit of foreign currency</string>
+    <string name="settings_currency_convert">Convert</string>
+    <string name="settings_currency_amount_invalid">Enter a valid VND amount.</string>
+    <string name="settings_currency_code_invalid">Enter a three-letter currency code.</string>
+    <string name="settings_currency_rate_invalid">Enter an exchange rate above zero.</string>
+    <string name="settings_currency_result">%1$s VND ≈ %2$s %3$s</string>
+    <string name="settings_help_title">User guide</string>
+    <string name="settings_help_body">1. Wallets. Create a wallet and enter its opening balance. Income, expenses, and transfers update its balance.\n\n2. Transactions. Tap + to add a transaction. Tap a transaction to view, edit, or delete it. You can use voice input or scan a receipt and review the result before saving.\n\n3. Budget. Set limits by category. Savings goals track funds separately from wallet balances. Scheduled contributions are recorded when you open Budget.\n\n4. Reports. View reports by week, month, or year. Go to Account to export to CSV, Excel, or PDF.\n\n5. Sync. Transactions, wallets, budgets, goals, and spending limits sync automatically when you are online. Sign in with the same account on a new device to access your data.\n\n6. Account. Each account has its own data. Logging out keeps your data on the device. The app lock uses your device security.</string>
+    <string name="cloud_backup_title">Data sync</string>
+    <string name="cloud_backup_description">Transactions, wallets, budgets, goals, and spending limits sync automatically across devices on the same account. Offline changes are saved on this device and sync when you reconnect.</string>
+    <string name="cloud_backup_sync_loading">Reading data on this device…</string>
+    <string name="cloud_backup_sync_retry">Retry sync</string>
+    <string name="cloud_backup_sync_load_failed">Unable to read data on this device.</string>
+    <string name="cloud_backup_sync_failed">Unable to sync. Your data is still saved on this device.</string>
+    <string name="cloud_backup_sync_up_to_date">Your data is up to date.</string>
+    <string name="cloud_backup_sync_active">Syncing…</string>
+    <string name="cloud_backup_sync_waiting">Waiting for a connection to sync.</string>
+    <string name="app_lock_locked">App locked</string>
+    <string name="app_lock_unlock">Unlock</string>
+    <string name="app_lock_unavailable">Set up a screen lock in device settings, or log out to use another account.</string>
+    <string name="app_lock_still_locked">The app is still locked</string>
+    <string name="app_lock_prompt_title">Unlock Expense Tracker</string>
+    <string name="app_lock_prompt_subtitle">Use your fingerprint, face, or device credentials</string>
+    <string name="debug_seed_title">Load sample data (Debug)</string>
+    <string name="debug_seed_subtitle">Add 43 sample transactions to test category suggestions</string>
+    <string name="debug_seed_action">Load</string>
+    <string name="debug_seed_confirm_title">Load sample data?</string>
+    <string name="debug_seed_confirm_message">Add up to 43 sample income and expense transactions to this account to test Content-based suggestions.</string>
+    <string name="debug_seed_confirm_positive">Load data</string>
+    <string name="debug_seed_added">Loaded %1$d sample transactions.</string>
+    <string name="debug_seed_already_present">Sample data is already loaded in this account.</string>
+    <string name="debug_seed_failed">Unable to load sample data.</string>
+
+    <string-array name="settings_theme_names">
+        <item>Dark</item>
+        <item>Light</item>
+        <item>System default</item>
+    </string-array>
+    <plurals name="cloud_backup_changes_pending">
+        <item quantity="one">%1$d change is waiting to sync.</item>
+        <item quantity="other">%1$d changes are waiting to sync.</item>
+    </plurals>
+</resources>

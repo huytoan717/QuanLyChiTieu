@@ -5,6 +5,7 @@ import android.content.ContentValues
 import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
+import androidx.core.database.sqlite.transaction
 import com.nhom9.quanlychitieu.model.SavedTransaction
 import com.nhom9.quanlychitieu.model.TransactionType
 import com.nhom9.quanlychitieu.model.Category
@@ -13,7 +14,7 @@ import com.nhom9.quanlychitieu.model.WalletBalance
 import java.util.concurrent.Executors
 
 class TransactionStore(context: Context, name: String = "transactions.db") :
-    SQLiteOpenHelper(context.applicationContext, name, null, 3) {
+    SQLiteOpenHelper(context.applicationContext, name, null, 4) {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("""CREATE TABLE transactions (
             id TEXT PRIMARY KEY NOT NULL,
@@ -32,6 +33,7 @@ class TransactionStore(context: Context, name: String = "transactions.db") :
             category_id TEXT
         )""")
         createWalletTable(db)
+        FinanceRecordStore.createTables(db)
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
@@ -42,11 +44,12 @@ class TransactionStore(context: Context, name: String = "transactions.db") :
             db.execSQL("ALTER TABLE transactions ADD COLUMN category_id TEXT")
         }
         if (oldVersion < 3) createWalletTable(db)
+        if (oldVersion < 4) FinanceRecordStore.createTables(db)
     }
 
     private fun createWalletTable(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE wallets (id TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL, opening_balance INTEGER NOT NULL DEFAULT 0)")
-        for (name in listOf("Tiền mặt", "Tài khoản cá nhân", "Ví điện tử")) {
+        for (name in FinanceRecordStore.defaultWallets) {
             db.execSQL("INSERT INTO wallets(id, name) VALUES (?, ?)", arrayOf(name, name))
         }
         // Keep every old wallet reference, without inventing an opening balance.
@@ -58,6 +61,27 @@ class TransactionStore(context: Context, name: String = "transactions.db") :
     }
 
     fun wallets(): List<Wallet> {
+        val wallets = storedWallets()
+        val reserved = wallets.mapTo(sortedSetOf(String.CASE_INSENSITIVE_ORDER)) { it.name }
+        if (reserved.size == wallets.size) return wallets
+
+        // Two devices can rename different wallets alike. Keep stable IDs and raw names for sync.
+        val assigned = sortedSetOf(String.CASE_INSENSITIVE_ORDER)
+        val labels = mutableMapOf<String, String>()
+        for (wallet in wallets.sortedBy { it.id }) {
+            if (assigned.add(wallet.name)) continue
+            var number = 2
+            var label: String
+            do {
+                val suffix = " (${number++})"
+                label = wallet.name.take(60 - suffix.length) + suffix
+            } while (label in reserved || !assigned.add(label))
+            labels[wallet.id] = label
+        }
+        return wallets.map { wallet -> labels[wallet.id]?.let { wallet.copy(name = it) } ?: wallet }
+    }
+
+    private fun storedWallets(): List<Wallet> {
         val transactions = all()
         val result = mutableListOf<Wallet>()
         readableDatabase.rawQuery("SELECT id, name, opening_balance FROM wallets ORDER BY rowid", null).use { cursor ->
@@ -70,7 +94,7 @@ class TransactionStore(context: Context, name: String = "transactions.db") :
         return result
     }
 
-    fun saveWallet(id: String?, name: String, openingBalance: Long) = atomic {
+    fun saveWallet(id: String?, name: String, openingBalance: Long) = walletChange {
         val cleanName = name.trim()
         require(cleanName.isNotEmpty() && cleanName.length <= 60) { "Tên ví cần có từ 1 đến 60 ký tự." }
         require(openingBalance in 0L..1_000_000_000_000L) { "Số dư ban đầu phải từ 0 đến 1.000.000.000.000 VNĐ." }
@@ -93,10 +117,12 @@ class TransactionStore(context: Context, name: String = "transactions.db") :
         } else {
             writableDatabase.update("wallets", values, "id = ?", arrayOf(id))
         }
+        FinanceRecordStore.write(writableDatabase, FinanceRecord.fromWallet(
+            Wallet(id = id ?: cleanName, name = cleanName, openingBalance = openingBalance)), true)
         wallets()
     }
 
-    fun deleteWallet(id: String) = atomic {
+    fun deleteWallet(id: String) = walletChange {
         val wallet = wallets().find { it.id == id }
         require(wallet != null) { "Ví không còn tồn tại." }
         val used = readableDatabase.rawQuery(
@@ -105,21 +131,44 @@ class TransactionStore(context: Context, name: String = "transactions.db") :
         require(!used) { "Không thể xóa ví đang có giao dịch." }
         require(wallet.balance == 0L) { "Chỉ có thể xóa ví khi số dư bằng 0." }
         writableDatabase.delete("wallets", "id = ?", arrayOf(id))
+        FinanceRecordStore.write(writableDatabase, FinanceRecord.tombstone("wallets", id), true)
+    }
+
+    /** Khôi phục thông tin ví, giữ nguyên giao dịch và các ví chỉ có trên máy này. */
+    fun restoreWallets(restored: List<Wallet>) = walletChange {
+        require(restored.map { it.id }.distinct().size == restored.size) { "Bản sao lưu có mã ví trùng." }
+        restored.forEach { wallet ->
+            require(wallet.id.isNotBlank() && wallet.id.length <= 120)
+            require(wallet.name.isNotBlank() && wallet.name.length <= 60)
+            require(wallet.openingBalance in 0..1_000_000_000_000L)
+            val values = ContentValues().apply {
+                put("id", wallet.id)
+                put("name", wallet.name)
+                put("opening_balance", wallet.openingBalance)
+            }
+            writableDatabase.insertWithOnConflict("wallets", null, values, SQLiteDatabase.CONFLICT_REPLACE)
+            FinanceRecordStore.write(writableDatabase, FinanceRecord.fromWallet(wallet), true)
+        }
+        val result = storedWallets()
+        require(result.map { it.name.lowercase(java.util.Locale.ROOT) }.distinct().size == result.size) {
+            "Tên ví trong bản sao lưu trùng với ví hiện tại. Hãy đổi tên ví hiện tại rồi thử lại."
+        }
     }
 
     private fun importWallets(transaction: SavedTransaction) {
         val ids = mutableListOf(transaction.sourceWallet)
         if (transaction.type == TransactionType.TRANSFER) ids.add(requireNotNull(transaction.destinationWallet))
         for (id in ids) {
-            addImportedWallet(writableDatabase, id)
+            val added = addImportedWallet(writableDatabase, id) ?: continue
+            FinanceRecordStore.seed(writableDatabase, FinanceRecord.fromWallet(added), dirty = false)
         }
     }
 
-    private fun addImportedWallet(db: SQLiteDatabase, id: String) {
+    private fun addImportedWallet(db: SQLiteDatabase, id: String): Wallet? {
         val usedNames = mutableListOf<String>()
         db.rawQuery("SELECT id, name FROM wallets", null).use { cursor ->
             while (cursor.moveToNext()) {
-                if (cursor.getString(0) == id) return
+                if (cursor.getString(0) == id) return null
                 usedNames.add(cursor.getString(0))
                 usedNames.add(cursor.getString(1))
             }
@@ -131,6 +180,7 @@ class TransactionStore(context: Context, name: String = "transactions.db") :
             suffix++
         }
         db.execSQL("INSERT INTO wallets(id, name) VALUES (?, ?)", arrayOf(id, name))
+        return Wallet(id = id, name = name, openingBalance = 0)
     }
 
     private fun checkWallets(transaction: SavedTransaction) {
@@ -270,14 +320,15 @@ class TransactionStore(context: Context, name: String = "transactions.db") :
         wallets()
     }
 
+    private fun walletChange(block: () -> Unit) {
+        atomic(block)
+        if (!writableDatabase.inTransaction()) FinanceRecordStore.notifyChanged(databaseName)
+    }
+
     private fun atomic(block: () -> Unit) {
-        val db = writableDatabase
-        db.beginTransaction()
-        try {
+        writableDatabase.transaction {
             block()
-            db.setTransactionSuccessful()
-        } finally {
-            db.endTransaction()
+            FinanceRecordStore.removeUnusedDeletedWallets(writableDatabase)
         }
     }
 

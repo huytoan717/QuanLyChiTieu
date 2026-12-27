@@ -1,6 +1,8 @@
 package com.nhom9.quanlychitieu.model
 
 object VndAmount {
+    @Volatile var grouped: Boolean = true
+    const val GROUPED_PREFERENCE = "group_vnd_digits"
     private val validNumber = Regex("(?:[0-9]+|[0-9]{1,3}(?:\\.[0-9]{3})+)")
 
     private fun parseNumber(raw: String): Long? {
@@ -22,6 +24,7 @@ object VndAmount {
         return current + increment
     }
 
-    fun format(value: Long): String =
-        java.text.NumberFormat.getIntegerInstance(java.util.Locale.forLanguageTag("vi-VN")).format(value)
+    fun format(value: Number): String =
+        if (grouped) java.text.NumberFormat.getIntegerInstance(java.util.Locale.forLanguageTag("vi-VN")).format(value)
+        else value.toString()
 }

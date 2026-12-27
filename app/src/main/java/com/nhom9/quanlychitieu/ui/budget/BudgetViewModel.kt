@@ -4,143 +4,124 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import com.nhom9.quanlychitieu.data.AuthRepository
 import com.nhom9.quanlychitieu.data.FinanceRepository
+import com.nhom9.quanlychitieu.data.PlanningStore
+import com.nhom9.quanlychitieu.data.TransactionRepository
 import com.nhom9.quanlychitieu.model.Budget
+import com.nhom9.quanlychitieu.model.BudgetOverview
 import com.nhom9.quanlychitieu.model.Category
+import com.nhom9.quanlychitieu.model.MonthlyContribution
 import com.nhom9.quanlychitieu.model.SavedTransaction
 import com.nhom9.quanlychitieu.model.SavingsGoal
 import java.util.Calendar
 
 class BudgetViewModel(application: Application) : AndroidViewModel(application) {
-
     data class BudgetState(
-        val totalLimit: Long = 15000000L,
-        val totalSpent: Long = 9250000L,
-        val safeRemaining: Long = 5750000L,
-        val remainingDays: Int = 12,
-        val dailyAllowance: Long = 479000L,
-        val spendingPaceStatus: String = "Tốc độ chi: Rất tốt",
-        val budgets: List<Budget> = emptyList(),
+        val overview: BudgetOverview = BudgetOverview(),
         val savingsGoals: List<SavingsGoal> = emptyList(),
-        val isLoading: Boolean = false
+        val spendingAvailable: Boolean = false,
+        val plansFailed: Boolean = false,
+        val recurrenceFailed: Boolean = false
     )
 
     private val _state = MutableLiveData(BudgetState())
     val state: LiveData<BudgetState> = _state
 
-    private var cachedTransactions: List<SavedTransaction> = emptyList()
-    private var cachedBudgets: List<Budget> = emptyList()
-
-    private var transactionSubscription: AutoCloseable? = null
+    private var uid: String? = null
+    private var store: PlanningStore? = null
+    private var budgets: List<Budget> = emptyList()
+    private var goals: List<SavingsGoal> = emptyList()
+    private var transactions: List<SavedTransaction> = emptyList()
+    private var spendingAvailable = false
+    private var plansFailed = false
+    private var recurrenceFailed = false
+    private val subscriptions = mutableListOf<AutoCloseable>()
 
     fun loadData() {
-        if (transactionSubscription != null) return
-        _state.value = _state.value?.copy(isLoading = true)
-        val context = getApplication<Application>().applicationContext
-
-        // 1. Listen to Transactions
-        transactionSubscription = FinanceRepository.listenToTransactions(context) { transactions ->
-            cachedTransactions = transactions
-            recalculateBudgets()
-        }
-
-        // 2. Listen to Budgets
-        FinanceRepository.listenToBudgets { budgetList ->
-            if (budgetList.isNotEmpty()) {
-                cachedBudgets = budgetList
-                recalculateBudgets()
+        val currentUid = signedInUid() ?: return
+        val context = getApplication<Application>()
+        if (uid != currentUid) {
+            closeSubscriptions()
+            uid = currentUid
+            budgets = emptyList()
+            goals = emptyList()
+            transactions = emptyList()
+            spendingAvailable = false
+            store = PlanningStore(context, currentUid)
+            runCatching {
+                subscriptions += FinanceRepository.listenToBudgets(context) {
+                    budgets = it
+                    publish()
+                }
+                subscriptions += FinanceRepository.listenToSavingsGoals(context) {
+                    goals = it
+                    publish()
+                }
+            }
+            subscriptions += TransactionRepository.get(context).observe { snapshot ->
+                if (signedInUid() != currentUid) return@observe
+                spendingAvailable = !snapshot.loadFailed
+                transactions = snapshot.transactions
+                publish()
             }
         }
+        recurrenceFailed = runCatching { requireStore().applyDueContributions() }.isFailure
+        refresh()
+    }
 
-        // 3. Listen to Savings Goals
-        FinanceRepository.listenToSavingsGoals { goalList ->
-            val updatedState = _state.value?.copy(
-                savingsGoals = goalList,
-                isLoading = false
-            ) ?: BudgetState()
-            _state.postValue(updatedState)
+    fun refresh() {
+        plansFailed = runCatching {
+            val currentStore = requireStore()
+            budgets = currentStore.budgets()
+            goals = currentStore.savingsGoals()
+        }.isFailure
+        if (plansFailed) {
+            budgets = emptyList()
+            goals = emptyList()
         }
+        publish()
     }
 
-    private fun recalculateBudgets() {
-        val budgetsToProcess = if (cachedBudgets.isNotEmpty()) cachedBudgets else listOf(
-            Budget("b1", Category.FOOD.id, "Ăn uống & Cà phê", 4000000L, 3100000L, "MONTHLY", "77% (Cận trần)"),
-            Budget("b2", Category.TRANSPORT.id, "Di chuyển & Xăng xe", 2000000L, 950000L, "MONTHLY", "47% (An toàn)"),
-            Budget("b3", Category.HOUSING.id, "Thuê nhà & Hóa đơn", 4000000L, 4000000L, "MONTHLY", "100% (Đạt mức trần)"),
-            Budget("b4", Category.SHOPPING.id, "Mua sắm & Giải trí", 2500000L, 1200000L, "MONTHLY", "48% (Thong thả)")
-        )
+    fun saveBudget(category: Category, amount: Long, budgetId: String?): Result<Budget> =
+        update { saveBudget(category, amount, budgetId) }
 
-        val updatedBudgets = budgetsToProcess.map { budget ->
-            val actualSpent = FinanceRepository.calculateCategoryMonthlySpent(cachedTransactions, budget.categoryId)
-            val spent = actualSpent
-            val percent = if (budget.limitAmount > 0) ((spent.toDouble() / budget.limitAmount) * 100).toInt() else 0
-            val status = when {
-                percent >= 100 -> "$percent% (Vượt trần)"
-                percent >= 70 -> "$percent% (Cận trần)"
-                else -> "$percent% (An toàn)"
-            }
-            budget.copy(spentAmount = spent, statusTag = status)
+    fun deleteBudget(id: String): Result<Unit> = update { deleteBudget(id) }
+
+    fun saveGoal(
+        title: String, amount: Long, date: String, contribution: MonthlyContribution?, goalId: String?
+    ): Result<SavingsGoal> = update { saveGoal(title, amount, date, contribution, goalId) }
+
+    fun adjustGoal(id: String, amount: Long, withdraw: Boolean): Result<SavingsGoal> =
+        update { adjustGoalSavings(id, amount, withdraw) }
+
+    fun deleteGoal(id: String): Result<Unit> = update { deleteGoal(id) }
+
+    private fun <T> update(action: PlanningStore.() -> T): Result<T> =
+        runCatching { requireStore().action() }.onSuccess { refresh() }
+
+    private fun requireStore(): PlanningStore {
+        check(uid == signedInUid())
+        return checkNotNull(store)
+    }
+
+    private fun signedInUid(): String? = AuthRepository.currentUser()?.takeUnless { it.isAnonymous }?.uid
+
+    private fun publish() {
+        val today = Calendar.getInstance()
+        val overview = BudgetOverview.calculate(budgets, today) { categoryId ->
+            FinanceRepository.calculateCategoryMonthlySpent(transactions, categoryId, today)
         }
-
-        val totalLim = updatedBudgets.sumOf { it.limitAmount }.let { if (it > 0) it else 15000000L }
-        val totalSp = updatedBudgets.sumOf { it.spentAmount }
-        val safeRem = (totalLim - totalSp).coerceAtLeast(0L)
-
-        val calendar = Calendar.getInstance()
-        val maxDays = calendar.getActualMaximum(Calendar.DAY_OF_MONTH)
-        val currentDay = calendar.get(Calendar.DAY_OF_MONTH)
-        val daysLeft = (maxDays - currentDay + 1).coerceAtLeast(1)
-        val dailyRec = safeRem / daysLeft
-
-        val updatedState = BudgetState(
-            totalLimit = totalLim,
-            totalSpent = totalSp,
-            safeRemaining = safeRem,
-            remainingDays = daysLeft,
-            dailyAllowance = dailyRec,
-            budgets = updatedBudgets,
-            savingsGoals = _state.value?.savingsGoals ?: emptyList(),
-            isLoading = false
-        )
-
-        _state.postValue(updatedState)
+        _state.value = BudgetState(overview, goals, spendingAvailable, plansFailed, recurrenceFailed)
     }
 
-    fun saveNewBudget(categoryName: String, limitAmount: Long, onComplete: ((Boolean) -> Unit)? = null) {
-        val budgetId = "b_${System.currentTimeMillis()}"
-        val category = Category.fromName(categoryName)
-        val newBudget = Budget(
-            id = budgetId,
-            categoryId = category.id,
-            categoryName = categoryName,
-            limitAmount = limitAmount,
-            spentAmount = 0L,
-            period = "MONTHLY",
-            statusTag = "Mới tạo"
-        )
-        FinanceRepository.saveBudget(newBudget, onComplete)
+    private fun closeSubscriptions() {
+        subscriptions.forEach { it.close() }
+        subscriptions.clear()
     }
 
-    fun updateBudgetLimit(budgetId: String, categoryName: String, newLimit: Long, onComplete: ((Boolean) -> Unit)? = null) {
-        val currentSpent = _state.value?.budgets?.find { it.id == budgetId }?.spentAmount ?: 0L
-        val category = Category.fromName(categoryName)
-        val updatedBudget = Budget(
-            id = budgetId,
-            categoryId = category.id,
-            categoryName = categoryName,
-            limitAmount = newLimit,
-            spentAmount = currentSpent,
-            period = "MONTHLY",
-            statusTag = "Đã cập nhật"
-        )
-        FinanceRepository.saveBudget(updatedBudget, onComplete)
-    }
-
-    fun depositToSavingsGoal(goalId: String, amount: Long, onComplete: ((Boolean) -> Unit)? = null) {
-        FinanceRepository.depositToSavingsGoal(goalId, amount, onComplete)
-    }
     override fun onCleared() {
-        transactionSubscription?.close()
+        closeSubscriptions()
         super.onCleared()
     }
 }

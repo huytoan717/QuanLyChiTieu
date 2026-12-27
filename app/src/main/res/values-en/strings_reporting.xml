@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_title">Financial Report</string>
+    <string name="report_share_button">Share</string>
+    <string name="report_share">Share report</string>
+    <string name="report_share_unavailable">The share sheet could not open.</string>
+    <string name="report_period_week">Week</string>
+    <string name="report_period_month">Month</string>
+    <string name="report_period_year">Year</string>
+    <string name="report_date_range">%1$s – %2$s</string>
+    <string name="report_loading">Reading transactions…</string>
+    <string name="report_load_error">Transactions could not be read. Select a reporting period to retry.</string>
+    <string name="report_total_expense">Total spending</string>
+    <string name="report_total_income">Total income</string>
+    <string name="report_savings_rate">Savings rate</string>
+    <string name="report_no_income">No income yet</string>
+    <string name="report_display_amount">%1$s VND</string>
+    <string name="report_currency">VND</string>
+    <string name="report_no_previous_expense">There was no spending in the previous period.</string>
+    <string name="report_expense_up">Spending rose %1$s compared to the previous period.</string>
+    <string name="report_expense_down">Spending fell %1$s compared to the previous period.</string>
+    <string name="report_expense_same">Spending was the same as the previous period.</string>
+    <string name="report_distribution_title">Spending breakdown</string>
+    <string name="report_group_food_shopping">Food &amp; Shopping</string>
+    <string name="report_group_transport">Travel &amp; Fuel</string>
+    <string name="report_group_housing">Housing &amp; Bills</string>
+    <string name="report_group_other">Other spending</string>
+    <string name="report_no_expenses">There is no spending in this period.</string>
+    <string name="report_less_than">Under %1$s</string>
+    <string name="report_bars_title">Income and spending</string>
+    <string name="report_bars_income">Income</string>
+    <string name="report_bars_expense">Spending</string>
+    <string name="report_bars_week">By day, Monday through Sunday</string>
+    <string name="report_bars_month">By groups of days in the month</string>
+    <string name="report_bars_year">By month in %1$d</string>
+    <string name="report_days">%1$d–%2$d</string>
+    <string name="report_month_short">%1$d</string>
+    <string name="report_no_transactions">There is no income or spending in this period.</string>
+    <string name="report_insight_title">Spending insight</string>
+    <string name="report_top_category">%1$s accounted for the most spending at %2$s (%3$s of spending).</string>
+    <string name="report_shared_total_expense">Total spending %1$s</string>
+    <string name="report_shared_total_income">Total income %1$s</string>
+    <string name="report_shared_savings">Savings rate · %1$s</string>
+    <string-array name="report_weekdays">
+        <item>Mon</item><item>Tue</item><item>Wed</item><item>Thu</item><item>Fri</item><item>Sat</item><item>Sun</item>
+    </string-array>
+    <string name="report_export_title">Export transactions</string>
+    <string name="report_export_scope">Export all transactions saved on this device for this account.</string>
+    <string name="report_export_csv">CSV (.csv)</string>
+    <string name="report_export_excel">Excel (.xlsx)</string>
+    <string name="report_export_pdf">PDF (.pdf)</string>
+    <string name="report_export_close">Back</string>
+    <string name="report_export_saving">Saving file…</string>
+    <string name="report_export_saved">The transaction file was saved.</string>
+    <string name="report_export_cancelled">File selection was cancelled.</string>
+    <string name="report_export_failed">The file could not be saved. Try again.</string>
+    <string name="report_export_picker_unavailable">This device could not open the file picker.</string>
+</resources>

@@ -9,21 +9,14 @@
     android:orientation="vertical"
     android:padding="18dp">
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Số liệu thời gian thực"
-        android:textColor="@color/text_secondary"
-        android:textSize="12sp"
-        android:visibility="gone" />
-
     <!-- Overall Budget Title Row -->
-    <LinearLayout
+    <com.nhom9.quanlychitieu.ui.components.AdaptiveLinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
         android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        app:adaptive_stackWidth="260dp">
 
         <LinearLayout
             android:layout_width="0dp"
@@ -34,7 +27,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/layout_budget_overall_card_2_text"
+                android:text="@string/planning_monthly_total"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
 
@@ -43,7 +36,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="@string/layout_budget_overall_card_3_text"
                 android:textColor="@color/text_primary"
                 android:textSize="20sp"
                 android:textStyle="bold" />
@@ -56,11 +48,10 @@
             android:background="@drawable/bg_badge_pink"
             android:paddingHorizontal="10dp"
             android:paddingVertical="4dp"
-            android:text="@string/layout_budget_overall_card_4_text"
             android:textColor="@color/pink_accent"
             android:textSize="12sp"
             android:textStyle="bold" />
-    </LinearLayout>
+    </com.nhom9.quanlychitieu.ui.components.AdaptiveLinearLayout>
 
     <!-- Overall Progress Bar -->
     <ProgressBar
@@ -70,7 +61,6 @@
         android:layout_height="6dp"
         android:layout_marginTop="14dp"
         android:max="100"
-        android:progress="61"
         android:progressDrawable="@drawable/progress_pink" />
 
     <TextView
@@ -78,19 +68,19 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:text="@string/layout_budget_overall_card_5_text"
         android:textColor="@color/text_secondary"
         android:textSize="11sp" />
 
     <!-- Safe Allowance & Time Remaining Dual Cards -->
-    <LinearLayout
+    <com.nhom9.quanlychitieu.ui.components.AdaptiveLinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="14dp"
         android:baselineAligned="false"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:weightSum="2">
+        android:weightSum="2"
+        app:adaptive_stackWidth="260dp">
 
         <!-- Safe Remaining -->
         <LinearLayout
@@ -105,7 +95,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/layout_budget_overall_card_6_text"
+                android:text="@string/planning_remaining"
                 android:textColor="@color/text_secondary"
                 android:textSize="11sp" />
 
@@ -114,7 +104,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="@string/layout_budget_overall_card_7_text"
                 android:textColor="@color/text_primary"
                 android:textSize="14sp"
                 android:textStyle="bold" />
@@ -124,7 +113,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="@string/layout_budget_overall_card_8_text"
                 android:textColor="@color/pink_accent"
                 android:textSize="11sp" />
         </LinearLayout>
@@ -142,7 +130,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/layout_budget_overall_card_9_text"
+                android:text="@string/planning_month_ends"
                 android:textColor="@color/text_secondary"
                 android:textSize="11sp" />
 
@@ -151,23 +139,15 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="@string/layout_budget_overall_card_10_text"
                 android:textColor="@color/text_primary"
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="@string/layout_budget_overall_card_11_text"
-                android:textColor="@color/green_accent"
-                android:textSize="11sp" />
         </LinearLayout>
-    </LinearLayout>
+    </com.nhom9.quanlychitieu.ui.components.AdaptiveLinearLayout>
 
     <!-- Spending Caps Guard Config Row -->
-    <LinearLayout
+    <com.nhom9.quanlychitieu.ui.components.AdaptiveLinearLayout
         android:id="@+id/btnConfigSpendingCaps"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -177,11 +157,15 @@
         android:focusable="true"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="12dp">
+        android:minHeight="48dp"
+        android:padding="12dp"
+        app:adaptive_stackWidth="260dp">
 
         <ImageView
             android:layout_width="22dp"
             android:layout_height="22dp"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no"
             android:src="@drawable/ic_shield"
             app:tint="@color/cyan_accent" />
 
@@ -195,7 +179,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="🛡 Cài đặt hạn mức ngày &amp; giao dịch"
+                android:text="@string/planning_caps_title"
                 android:textColor="@color/text_primary"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -205,7 +189,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="Cảnh báo > 2.000.000đ/giao dịch | > 1.000.000đ/ngày"
                 android:textColor="@color/text_secondary"
                 android:textSize="11sp" />
         </LinearLayout>
@@ -216,9 +199,9 @@
             android:background="@drawable/bg_btn_pill"
             android:paddingHorizontal="10dp"
             android:paddingVertical="4dp"
-            android:text="Cấu hình"
+            android:text="@string/planning_caps_configure"
             android:textColor="@color/cyan_accent"
             android:textSize="12sp"
             android:textStyle="bold" />
-    </LinearLayout>
+    </com.nhom9.quanlychitieu.ui.components.AdaptiveLinearLayout>
 </LinearLayout>

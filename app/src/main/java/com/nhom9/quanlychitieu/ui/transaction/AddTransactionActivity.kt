@@ -15,6 +15,7 @@ import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import com.nhom9.quanlychitieu.ui.components.SecureActivity
 import androidx.appcompat.widget.SwitchCompat
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
@@ -22,9 +23,11 @@ import androidx.core.widget.NestedScrollView
 import androidx.core.widget.addTextChangedListener
 import androidx.lifecycle.ViewModelProvider
 import com.nhom9.quanlychitieu.R
+import com.nhom9.quanlychitieu.data.AccountSession
 import com.nhom9.quanlychitieu.data.TransactionRepository
-import com.nhom9.quanlychitieu.model.SavedTransaction
 import com.nhom9.quanlychitieu.model.Category
+import com.nhom9.quanlychitieu.model.ContentBasedCategoryRecommender
+import com.nhom9.quanlychitieu.model.SavedTransaction
 import com.nhom9.quanlychitieu.model.TransactionType
 import com.nhom9.quanlychitieu.model.VndAmount
 import com.nhom9.quanlychitieu.model.Wallet
@@ -36,7 +39,7 @@ import java.util.Calendar
 import java.util.Locale
 import java.util.UUID
 
-class AddTransactionActivity : AppCompatActivity() {
+class AddTransactionActivity : SecureActivity() {
     private var currentType = 0
     private var selectedCategoryIndex = 0
     private var sourceWalletId: String? = null
@@ -57,7 +60,12 @@ class AddTransactionActivity : AppCompatActivity() {
     private lateinit var amount: EditText
     private lateinit var note: EditText
     private lateinit var errorText: TextView
+    private var categorySuggestionView: TextView? = null
     private lateinit var saveViewModel: TransactionSaveViewModel
+    private val quickInput = QuickInputController(this)
+    private var historicalTransactions: List<SavedTransaction> = emptyList()
+    private var categoryRecommender = ContentBasedCategoryRecommender.empty()
+    private var recommendedCategoryIndex: Int? = null
     private val categoryIds = intArrayOf(R.id.catFood, R.id.catShopping, R.id.catTransport,
         R.id.catBills, R.id.catEntertainment, R.id.catHealth, R.id.catEducation, R.id.catOther)
     private val expenseCategories = arrayOf("Ăn uống", "Mua sắm", "Di chuyển", "Hóa đơn",
@@ -67,11 +75,21 @@ class AddTransactionActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!AccountSession.requireLogin(this)) return
         setContentView(R.layout.activity_add_transaction)
         UiChrome.setup(this, R.id.main_add_transaction, includeIme = true)
         amount = findViewById(R.id.edtAmount)
         note = findViewById(R.id.edtNote)
         errorText = findViewById(R.id.txtAmountError)
+        categorySuggestionView = findViewById(R.id.txtCategorySuggestion)
+        categorySuggestionView?.setOnClickListener {
+            val index = recommendedCategoryIndex ?: return@setOnClickListener
+            if (!saving) {
+                selectedCategoryIndex = index
+                customCategory = null
+                renderSelection()
+            }
+        }
         ViewCompat.setAccessibilityHeading(findViewById(R.id.txtTransactionTitle), true)
         ViewCompat.setAccessibilityHeading(findViewById(R.id.txtCategoryHeading), true)
         // Keep pasted punctuation/signs intact so validation can reject malformed money.
@@ -99,6 +117,7 @@ class AddTransactionActivity : AppCompatActivity() {
             note.setText(it.getString("note", ""))
             findViewById<SwitchCompat>(R.id.switchExcludeBudget).isChecked = it.getBoolean("exclude")
         }
+        quickInput.bind(savedInstanceState, amount, note) { !saving && (editId == null || formFilled) }
         listOf(R.id.btnTypeExpense, R.id.btnTypeIncome, R.id.btnTypeTransfer)
             .forEachIndexed { index, id ->
                 findViewById<View>(id).setOnClickListener {
@@ -133,7 +152,11 @@ class AddTransactionActivity : AppCompatActivity() {
                 }
             }
         }
-        amount.addTextChangedListener { errorText.visibility = View.GONE }
+        amount.addTextChangedListener {
+            errorText.visibility = View.GONE
+            updateCategorySuggestion()
+        }
+        note.addTextChangedListener { updateCategorySuggestion() }
         findViewById<View>(R.id.btnSelectWallet).setOnClickListener { selectWallet(false) }
         findViewById<View>(R.id.btnDestinationWallet).setOnClickListener { selectWallet(true) }
         findViewById<View>(R.id.btnSelectTime).setOnClickListener { selectTime() }
@@ -159,6 +182,7 @@ class AddTransactionActivity : AppCompatActivity() {
                 selectedCategoryIndex = categories.indexOf(transaction.category)
                 customCategory = transaction.category.takeIf { selectedCategoryIndex < 0 && currentType != 2 }
                 formFilled = true
+                quickInput.updateControls()
                 renderSelection()
             }
         }
@@ -194,11 +218,14 @@ class AddTransactionActivity : AppCompatActivity() {
             walletsLoaded = !snapshot.loadFailed
             if (walletsLoaded) {
                 wallets = snapshot.wallets
+                historicalTransactions = snapshot.transactions
+                categoryRecommender = ContentBasedCategoryRecommender.fromTransactions(historicalTransactions)
                 if (editId == null && !defaultWalletsSelected) {
                     sourceWalletId = wallets.firstOrNull()?.id
                     destinationWalletId = wallets.firstOrNull { it.id != sourceWalletId }?.id
                     defaultWalletsSelected = true
                 }
+                updateCategorySuggestion()
             }
             renderWalletChoices()
         }
@@ -219,10 +246,13 @@ class AddTransactionActivity : AppCompatActivity() {
         walletObservation?.close()
         walletDialog?.dismiss()
         capDialog?.dismiss()
+        quickInput.destroy()
         super.onDestroy()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        if (!::amount.isInitialized) return
         outState.putInt("type", currentType)
         outState.putInt("category", selectedCategoryIndex)
         outState.putString("sourceName", sourceWalletId)
@@ -236,7 +266,7 @@ class AddTransactionActivity : AppCompatActivity() {
         outState.putString("amount", amount.text.toString())
         outState.putString("note", note.text.toString())
         outState.putBoolean("exclude", findViewById<SwitchCompat>(R.id.switchExcludeBudget).isChecked)
-        super.onSaveInstanceState(outState)
+        quickInput.saveState(outState)
     }
 
     private fun renderSelection() {
@@ -280,6 +310,81 @@ class AddTransactionActivity : AppCompatActivity() {
             }
         }
         renderDetails()
+        updateCategorySuggestion()
+    }
+
+    private fun updateCategorySuggestion() {
+        val banner = categorySuggestionView ?: return
+        if (currentType == 2) {
+            recommendedCategoryIndex = null
+            banner.visibility = View.GONE
+            return
+        }
+        val noteText = note.text.toString().trim()
+        val parsedAmount = VndAmount.parse(amount.text.toString())
+        if (noteText.isEmpty() && parsedAmount == null) {
+            recommendedCategoryIndex = null
+            banner.visibility = View.GONE
+            return
+        }
+        val minConfidence = if (noteText.isEmpty()) {
+            ContentBasedCategoryRecommender.AMOUNT_ONLY_MIN_CONFIDENCE
+        } else {
+            ContentBasedCategoryRecommender.DEFAULT_MIN_CONFIDENCE
+        }
+        val recommendation = categoryRecommender.recommend(
+            query = ContentBasedCategoryRecommender.Query(
+                type = TransactionType.entries[currentType],
+                note = noteText,
+                amount = parsedAmount,
+                occurredAt = occurredAt,
+                sourceWallet = sourceWalletId
+            ),
+            minConfidence = minConfidence
+        )
+        if (recommendation == null) {
+            recommendedCategoryIndex = null
+            banner.visibility = View.GONE
+            return
+        }
+        val categories = if (currentType == 1) incomeCategories else expenseCategories
+        val matchedIndex = categories.indexOfFirst { it.equals(recommendation.category, ignoreCase = true) }
+            .takeIf { it >= 0 }
+            ?: if (currentType == 0) categoryIndexForExpense(recommendation.category) else -1
+        if (matchedIndex < 0) {
+            recommendedCategoryIndex = null
+            banner.visibility = View.GONE
+            return
+        }
+        recommendedCategoryIndex = matchedIndex
+        val displayLabels = resources.getStringArray(
+            if (currentType == 1) R.array.transaction_income_labels else R.array.transaction_expense_labels
+        )
+        val percent = (recommendation.confidence * 100).toInt().coerceIn(1, 100)
+        val reason = recommendation.matchedFeatures.joinToString(", ")
+        val alreadySelected = customCategory == null && selectedCategoryIndex == matchedIndex
+        banner.text = when {
+            alreadySelected && reason.isNotEmpty() ->
+                getString(R.string.transaction_category_suggestion_matched, displayLabels[matchedIndex], percent, reason)
+            alreadySelected ->
+                getString(R.string.transaction_category_suggestion_matched_simple, displayLabels[matchedIndex], percent)
+            reason.isNotEmpty() ->
+                getString(R.string.transaction_category_suggestion_apply, displayLabels[matchedIndex], percent, reason)
+            else ->
+                getString(R.string.transaction_category_suggestion_apply_simple, displayLabels[matchedIndex], percent)
+        }
+        banner.visibility = View.VISIBLE
+    }
+
+    private fun categoryIndexForExpense(categoryName: String): Int = when (Category.fromName(categoryName)) {
+        Category.FOOD -> 0
+        Category.SHOPPING -> 1
+        Category.TRANSPORT -> 2
+        Category.HOUSING -> 3
+        Category.ENTERTAINMENT -> 4
+        Category.HEALTH -> 5
+        Category.EDUCATION -> 6
+        Category.OTHER -> 7
     }
 
     private val expenseIcons = intArrayOf(R.drawable.ic_utensils, R.drawable.ic_shopping_cart,
@@ -335,6 +440,7 @@ class AddTransactionActivity : AppCompatActivity() {
                     detailsChanged = true
                     errorText.visibility = View.GONE
                     renderWalletChoices()
+                    updateCategorySuggestion()
                 } else {
                     showError(getString(R.string.wallet_integration_unavailable))
                 }
@@ -418,6 +524,7 @@ class AddTransactionActivity : AppCompatActivity() {
 
     private fun setSaving(value: Boolean) {
         saving = value
+        quickInput.updateControls()
         amount.isEnabled = !value
         note.isEnabled = !value
         listOf(R.id.btnSaveTransaction, R.id.btnSelectWallet, R.id.btnDestinationWallet,

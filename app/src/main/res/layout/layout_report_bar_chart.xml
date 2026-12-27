@@ -1,17 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/reportBarChart"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical">
+    android:layout_marginTop="20dp"
+    android:background="@drawable/bg_card"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:visibility="gone">
 
-    <LinearLayout
+    <com.nhom9.quanlychitieu.ui.components.AdaptiveLinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
         android:baselineAligned="false"
         android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        app:adaptive_stackWidth="260dp">
 
         <LinearLayout
             android:layout_width="0dp"
@@ -22,7 +28,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/layout_report_bar_chart_1_text"
+                android:text="@string/report_bars_title"
                 android:textColor="@color/text_primary"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -32,7 +38,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="@string/layout_report_bar_chart_2_text"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
         </LinearLayout>
@@ -47,13 +52,13 @@
             <View
                 android:layout_width="8dp"
                 android:layout_height="8dp"
-                android:background="@drawable/bg_dot_cyan" />
+                android:background="@color/chart_income" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
-                android:text="@string/layout_report_bar_chart_3_text"
+                android:text="@string/report_bars_income"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
 
@@ -61,60 +66,38 @@
                 android:layout_width="8dp"
                 android:layout_height="8dp"
                 android:layout_marginStart="12dp"
-                android:background="@drawable/bg_dot_pink" />
+                android:background="@color/chart_expense" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
-                android:text="@string/layout_report_bar_chart_4_text"
+                android:text="@string/report_bars_expense"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
         </LinearLayout>
-    </LinearLayout>
+    </com.nhom9.quanlychitieu.ui.components.AdaptiveLinearLayout>
 
     <TextView
+        android:id="@+id/txtReportNoTransactions"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:layout_marginBottom="8dp"
-        android:text="Số liệu thời gian thực"
+        android:layout_marginTop="8dp"
+        android:text="@string/report_no_transactions"
         android:textColor="@color/text_secondary"
-        android:textSize="12sp"
-        android:visibility="gone" />
+        android:textSize="13sp" />
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fillViewport="true">
 
     <com.nhom9.quanlychitieu.ui.components.BarChartView
         android:id="@+id/barChartView"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:minHeight="180dp" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:background="@drawable/bg_card_inner"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:padding="12dp">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:text="@string/layout_report_bar_chart_6_text"
-            android:textColor="@color/pink_accent"
-            android:textSize="14sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:layout_weight="1"
-            android:text="Thống kê trực quan so sánh thu nhập và chi tiêu qua các mốc thời gian."
-            android:textColor="@color/text_primary"
-            android:textSize="12sp" />
-    </LinearLayout>
+        android:minHeight="180dp"
+        android:visibility="gone" />
+    </HorizontalScrollView>
 </LinearLayout>

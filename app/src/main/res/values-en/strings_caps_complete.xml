@@ -1,0 +1,9 @@
+<resources>
+    <string name="caps_dialog_title">Spending limits</string>
+    <string name="caps_dialog_help">Show a warning so you can review an expense that exceeds a limit.</string>
+    <string name="caps_single_toggle">Warn about an expense over the limit</string>
+    <string name="caps_single_amount">Limit per expense (VND)</string>
+    <string name="caps_daily_toggle">Warn about total daily spending</string>
+    <string name="caps_daily_amount">Daily spending limit (VND)</string>
+    <string name="caps_save">Save limits</string>
+</resources>

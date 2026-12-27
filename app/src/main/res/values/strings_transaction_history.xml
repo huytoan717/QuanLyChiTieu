@@ -1,0 +1,9 @@
+<resources>
+    <string name="transaction_history_title">Lịch sử giao dịch</string>
+    <string name="transaction_history_subtitle">Lịch sử chi tiết</string>
+    <string name="transaction_history_all">Tất cả</string>
+    <string name="transaction_history_empty">Chưa có giao dịch nào trong lịch sử.</string>
+    <plurals name="transaction_history_count">
+        <item quantity="other">%1$d giao dịch trong lịch sử</item>
+    </plurals>
+</resources>

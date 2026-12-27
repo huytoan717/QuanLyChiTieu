@@ -12,11 +12,13 @@ import androidx.annotation.IdRes
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import com.nhom9.quanlychitieu.ui.components.SecureActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import com.nhom9.quanlychitieu.R
+import com.nhom9.quanlychitieu.data.AccountSession
 import com.nhom9.quanlychitieu.model.SavedTransaction
 import com.nhom9.quanlychitieu.model.TransactionType
 import com.nhom9.quanlychitieu.model.VndAmount
@@ -29,7 +31,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-class TransactionDetailActivity : AppCompatActivity() {
+class TransactionDetailActivity : SecureActivity() {
 
     private lateinit var viewModel: TransactionDetailViewModel
     private var displayedTransaction: SavedTransaction? = null
@@ -37,12 +39,14 @@ class TransactionDetailActivity : AppCompatActivity() {
     private var editInProgress = false
 
     private val editLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        if (isFinishing || !::viewModel.isInitialized) return@registerForActivityResult
         editInProgress = false
         viewModel.state.value?.let(::render)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!AccountSession.requireLogin(this)) return
         setContentView(R.layout.activity_transaction_detail)
         UiChrome.setup(this, R.id.main_transaction_detail)
         ViewCompat.setAccessibilityHeading(findViewById(R.id.txtDetailTitle), true)
